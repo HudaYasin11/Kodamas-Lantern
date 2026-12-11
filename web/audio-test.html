@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound audition · Kodama’s Lantern</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="audition"><a href="./">Back to game</a><h1>Sound audition</h1>
+<p>Choose a cue to hear it over the forest ambience.</p>
+<section><h2>Effects</h2><div id="cues"></div></section>
+<section><h2>Music</h2><div id="modes"></div></section><details class="audio-settings" id="audio-settings">
+    <summary>Sound settings</summary>
+    <div class="mix-controls">
+        <label>Master <input type="range" min="0" max="100" data-volume="master"><output></output></label>
+        <label>Music <input type="range" min="0" max="100" data-volume="music"><output></output></label>
+        <label>Effects &amp; forest <input type="range" min="0" max="100" data-volume="sfx"><output></output></label>
+        <button type="button" data-mute>Mute (M)</button>
+    </div>
+</details>
+<p id="sound-status" role="status"></p></main>
+<script type="module">
+import {AudioManager, sounds, installAudioControls} from "./js/audio.js";
+const audio=new AudioManager();
+installAudioControls(audio, document.querySelector("#audio-settings"));
+function button(container,label,action){
+    const b=document.createElement("button");
+    b.type="button"; b.textContent=label; b.dataset.audition="";
+    b.onclick=async()=>{
+        const status=document.querySelector("#sound-status");
+        try{
+            if(!await audio.unlock()) throw Error("Audio is unavailable in this browser.");
+            action();
+            status.textContent=audio.settings.muted?"Mixer is muted.":label;
+        }catch(error){status.textContent=error.message;}
+    };
+    container.append(b);
+}
+for(const [id,label] of Object.entries(sounds)) button(document.querySelector("#cues"),label,()=>audio.play(id));
+for(const mode of ["planning","combat","boss"]) button(document.querySelector("#modes"),mode,()=>audio.setMusic(mode));
+</script></body></html>

@@ -1,0 +1,53 @@
+test_mini_golem_and_end_screen (test_engine_campaign.TestCampaign.test_mini_golem_and_end_screen) ... ok
+test_warning_precedes_boss_and_brood_spawns_at_half_hp_once (test_engine_campaign.TestCampaign.test_warning_precedes_boss_and_brood_spawns_at_half_hp_once) ... ok
+test_each_tower_rebuilds_at_most_ten_times_per_second (test_engine_combat.TestCombat.test_each_tower_rebuilds_at_most_ten_times_per_second) ... ok
+test_fifo_spawn_order_and_event_drain (test_engine_combat.TestCombat.test_fifo_spawn_order_and_event_drain) ... ok
+test_heap_root_drives_each_tower (test_engine_combat.TestCombat.test_heap_root_drives_each_tower) ... ok
+test_skill_prerequisites_and_buffs_affect_damage_and_slow (test_engine_combat.TestCombat.test_skill_prerequisites_and_buffs_affect_damage_and_slow) ... ok
+test_build_and_undo_publish_the_actual_gate_search (test_engine_placement.TestPlacement.test_build_and_undo_publish_the_actual_gate_search) ... ok
+test_combat_placement_replans_without_teleporting (test_engine_placement.TestPlacement.test_combat_placement_replans_without_teleporting) ... ok
+test_maze_seal_is_rejected_atomically (test_engine_placement.TestPlacement.test_maze_seal_is_rejected_atomically) ... ok
+test_preview_and_undo_refund_exact_price (test_engine_placement.TestPlacement.test_preview_and_undo_refund_exact_price) ... ok
+test_level_data_and_initial_routes (test_engine_session.TestSession.test_level_data_and_initial_routes) ... ok
+test_victory_and_defeat_record_once (test_engine_session.TestSession.test_victory_and_defeat_record_once) ... ok
+test_compact_frames_resend_board_after_edit (test_engine_xray.TestInspector.test_compact_frames_resend_board_after_edit) ... ok
+test_rejected_skill_check_is_visible (test_engine_xray.TestInspector.test_rejected_skill_check_is_visible) ... ok
+test_ring_wrap_and_independent_cursors (test_engine_xray.TestInspector.test_ring_wrap_and_independent_cursors) ... ok
+test_snapshot_matches_structures_and_does_not_consume_game_events (test_engine_xray.TestInspector.test_snapshot_matches_structures_and_does_not_consume_game_events) ... ok
+test_all_snapshots_are_json_friendly (test_forbidden_shortcuts.TestForbiddenShortcuts.test_all_snapshots_are_json_friendly) ... ok
+test_dsa_core_ast_rules (test_forbidden_shortcuts.TestForbiddenShortcuts.test_dsa_core_ast_rules) ... ok
+test_snapshots_convert_opaque_payloads_without_changing_storage (test_forbidden_shortcuts.TestForbiddenShortcuts.test_snapshots_convert_opaque_payloads_without_changing_storage) ... ok
+test_astar_matches_dijkstra_on_200_random_grids (test_graph.TestAStarPathfinding.test_astar_matches_dijkstra_on_200_random_grids) ... ok
+test_prefers_longer_grass_detour_over_short_swamp (test_graph.TestAStarPathfinding.test_prefers_longer_grass_detour_over_short_swamp) ... ok
+test_invalid_coordinates_raise (test_graph.TestWeightedGridGraphAndBFS.test_invalid_coordinates_raise) ... ok
+test_open_and_walled_grid_bfs (test_graph.TestWeightedGridGraphAndBFS.test_open_and_walled_grid_bfs) ... ok
+test_try_place_blocker_rejects_sealing_and_restores_tile (test_graph.TestWeightedGridGraphAndBFS.test_try_place_blocker_rejects_sealing_and_restores_tile) ... ok
+test_auto_resize_preserves_all_entries_and_load_factor (test_hash_table.TestChainedHashTable.test_auto_resize_preserves_all_entries_and_load_factor) ... ok
+test_forced_collisions_and_remove_in_chain (test_hash_table.TestChainedHashTable.test_forced_collisions_and_remove_in_chain) ... ok
+test_missing_keys_and_invalid_inputs_raise (test_hash_table.TestChainedHashTable.test_missing_keys_and_invalid_inputs_raise) ... ok
+test_put_get_update_contains (test_hash_table.TestChainedHashTable.test_put_get_update_contains) ... ok
+test_build_from_bottom_up_heapify (test_heap.TestBinaryHeaps.test_build_from_bottom_up_heapify) ... ok
+test_deterministic_tie_breaking (test_heap.TestBinaryHeaps.test_deterministic_tie_breaking) ... ok
+test_max_heap_1000_random_inserts_and_extracts (test_heap.TestBinaryHeaps.test_max_heap_1000_random_inserts_and_extracts) ... ok
+test_min_heap_1000_random_inserts_and_extracts (test_heap.TestBinaryHeaps.test_min_heap_1000_random_inserts_and_extracts) ... ok
+test_peek_snapshot_clear_and_empty_errors (test_heap.TestBinaryHeaps.test_peek_snapshot_clear_and_empty_errors) ... ok
+test_invalid_leaderboard_queries (test_heap.TestLeaderboard.test_invalid_leaderboard_queries) ... ok
+test_partial_query_preserves_tied_score_order (test_heap.TestLeaderboard.test_partial_query_preserves_tied_score_order) ... ok
+test_top_k_preserves_heap (test_heap.TestLeaderboard.test_top_k_preserves_heap) ... ok
+test_action_stack_undo_and_snapshot (test_linear.TestActionStack.test_action_stack_undo_and_snapshot) ... ok
+test_invalid_action_record_rejected (test_linear.TestActionStack.test_invalid_action_record_rejected) ... ok
+test_clear_resets_stack (test_linear.TestLinkedStack.test_clear_resets_stack) ... ok
+test_empty_pop_and_peek_raise (test_linear.TestLinkedStack.test_empty_pop_and_peek_raise) ... ok
+test_lifo_order_and_size (test_linear.TestLinkedStack.test_lifo_order_and_size) ... ok
+test_empty_dequeue_and_peek_raise (test_linear.TestWaveQueue.test_empty_dequeue_and_peek_raise) ... ok
+test_fifo_order_and_snapshot (test_linear.TestWaveQueue.test_fifo_order_and_snapshot) ... ok
+test_cannot_unlock_child_before_parent (test_trees.TestNarySkillTree.test_cannot_unlock_child_before_parent) ... ok
+test_default_tree_structure_and_depths (test_trees.TestNarySkillTree.test_default_tree_structure_and_depths) ... ok
+test_duplicate_skill_id_and_snapshot (test_trees.TestNarySkillTree.test_duplicate_skill_id_and_snapshot) ... ok
+test_insufficient_essence_raises (test_trees.TestNarySkillTree.test_insufficient_essence_raises) ... ok
+test_valid_unlocks_and_aggregate_buffs (test_trees.TestNarySkillTree.test_valid_unlocks_and_aggregate_buffs) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 1.741s
+
+OK

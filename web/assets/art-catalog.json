@@ -1,0 +1,15 @@
+{
+  "supplied_references": {
+    "torii": ["reference/torii-variant-a.jpg", "reference/torii-variant-b.jpg"],
+    "shrine": "reference/shrine-reference.jpg",
+    "ancient_tree": "reference/ancient-tree-reference.jpg",
+    "mossy_boulder": "reference/mossy-boulder-reference.jpg"
+  },
+  "runtime_backgrounds": [
+    "backgrounds/supplied/twilight-clearing.jpg",
+    "backgrounds/supplied/mossy-marsh.jpg",
+    "backgrounds/supplied/swamp-forest.jpg",
+    "backgrounds/supplied/forest-lanterns.jpg",
+    "backgrounds/supplied/heart-tree-siege.jpg"
+  ]
+}
