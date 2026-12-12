@@ -1,7 +1,7 @@
 {
-  "level1": "backgrounds/supplied/twilight-clearing.jpg",
-  "level2": "backgrounds/supplied/mossy-marsh.jpg",
-  "level3": "backgrounds/supplied/heart-tree-siege.jpg",
+  "level1": "backgrounds/supplied/NewBackground.webp",
+  "level2": "backgrounds/supplied/round2.webp",
+  "level3": "backgrounds/supplied/round3.webp",
   "kael": "sprites/kael.png",
   "pip": "sprites/pip.png",
   "glow_lantern_lit": "sprites/glow_lantern_lit.png",

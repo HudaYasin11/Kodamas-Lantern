@@ -248,7 +248,7 @@ async function startRound(levelId){
                 updateHud(current, paused, false);
                 announceRound();
                 audio.play("terrain");
-                if(current.level.id===1)startLesson();
+                if (current.level.id === 1) showStatus("Choose a lantern (1, 2, 3), hover to preview the route, then click to build.");
             });
         } catch (error) {
             byId("menu-status").textContent = error.message;

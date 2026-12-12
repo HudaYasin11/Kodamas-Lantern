@@ -22,15 +22,14 @@ class TestSession(unittest.TestCase):
 
     def test_victory_and_defeat_record_once(self) -> None:
         game = GameSession()
-        # Four actual leaks in wave one plus five in wave two leave one life.
-        for expected_wave in (1, 2):
+        # With no towers every spawned enemy leaks, so the Shrine must fall.
+        # Play wave by wave so the test does not depend on how big each wave is.
+        for _ in game.level.waves:
             game.start_wave()
             game.tick(60_000)
-            self.assertEqual(game.wave, expected_wave)
+            if game.phase == Phase.DEFEAT:
+                break
             self.assertEqual(game.phase, Phase.WAVE_CLEAR)
-        self.assertEqual(game.lives, 1)
-        game.start_wave()
-        game.tick(60_000)
         self.assertEqual(game.phase, Phase.DEFEAT)
         self.assertEqual(game.lives, 0)
         game.tick(60_000)

@@ -10,9 +10,9 @@ BALANCE = {
     "shrine_lives": 10,
     "starting_essence": (200, 260, 340),
     # Per-round entries are in campaign order.
-    "spawn_ticks": (36, 24, 12),
-    "hp_multiplier": (0.85, 4.7, 4.85),
-    "speed_multiplier": (0.8, 1.0, 1.12),
+    "spawn_ticks": (24, 24, 12),
+"hp_multiplier": (4.6, 4.9, 4.95),
+"speed_multiplier": (0.85, 1.5, 1.15),
     "pressure_enemy_count": 12,
     "pressure_health_weight": .45,
     "mini_hp_factor": 0.55,
