@@ -13,6 +13,9 @@ class BrowserRuntime:
         api = GameAPI(self.game)
         self.commands = {
             "newGame": self.game.new_game,
+            "setDuelFinale": self.game.set_duel_finale,
+            "startDuel": self.game.start_duel,
+            "duelInput": self.game.set_duel_input,
             "placeTower": self.game.place_tower,
             "undo": lambda: self.game.undo().to_tuple(),
             "startWave": self.game.start_wave,

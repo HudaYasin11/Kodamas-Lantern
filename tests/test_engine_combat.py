@@ -41,13 +41,13 @@ class TestCombat(unittest.TestCase):
         ):
             with self.subTest(tower=kind):
                 game = GameSession()
-                game.place_tower(3, 4, kind)
-                tower = game.towers[(3, 4)]
+                game.place_tower(6, 4, kind)
+                tower = game.towers[(6, 4)]
                 self.assertIsInstance(tower.heap, heap_class)
                 stats = game.blueprints.get("blight_golem")
                 game.enemies = {
-                    1: Enemy(1, "blight_golem", stats, 500, game.path, index=2),
-                    2: Enemy(2, "blight_golem", stats, 100, game.path, index=3),
+                    1: Enemy(1, "blight_golem", stats, 500, game.path, index=11),
+                    2: Enemy(2, "blight_golem", stats, 100, game.path, index=12),
                 }
                 game._attack(tower)
                 fired = [event for event in game.get_events() if event["type"] == "tower_fired"]

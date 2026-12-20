@@ -43,13 +43,27 @@ class GameAPI:
             "undo_depth": game.actions.size(),
             "score": game.score,
             "max_lives": SHRINE_LIVES, "intensity": intensity,
-            "skills": game.skills.snapshot() if game.phase != "COMBAT" else None,
+            "skills": game.skills.snapshot() if (game.phase != "COMBAT" or game.duel_active) else None,
             "result": game.result,
+            "duel": {
+                "active": game.duel_active,
+                "kael": {
+                    "x": game.kael_x, "y": game.kael_y,
+                    "hp": game.kael_hp, "max_hp": game.kael_max_hp,
+                    "facing": game.kael_facing, "invuln": game.kael_invuln_ticks > 0,
+                },
+                "bolts": [{"x": b["x"], "y": b["y"], "vx": b["vx"], "vy": b["vy"]} for b in game._kael_bolts],
+                "boss_orbs": [{"x": o["x"], "y": o["y"], "vx": o["vx"], "vy": o["vy"]} for o in game._boss_orbs],
+            } if game.duel_active else None,
         }
 
         if include_board:
-            state.update(tiles=game.graph.snapshot(), buildable=list(game.level.buildable),
-                         path=list(game.path))
+            state.update(
+                tiles=game.graph.snapshot(),
+                buildable=list(game.level.buildable),
+                walls=[{"col": col, "row": row, "sprite": sprite} for col, row, sprite in game.arena_walls],
+                path=list(game.path),
+            )
         return state
 
     def combat_frame(self, dt_ms: float, revision: int = -1) -> dict[str, Any]:

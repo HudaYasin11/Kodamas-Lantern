@@ -1,9 +1,9 @@
 import {xraySnapshot} from "./bridge.js";
-import {CELL,LEFT,TOP,worldX,worldY} from "./field.js";
+import {CAMERA,COLS,LOGICAL_H,LOGICAL_W,applyCameraTransform,cellCenter,logicalToClient,traceDiamond,viewportFit} from "./field.js?v=3d19";
 
 const escape=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const fmt=n=>Number.isInteger(n)?String(n):Number(n).toFixed(2);
-const key=(x,y)=>y*16+x;
+const key=(x,y)=>y*COLS+x;
 
 
 function heapTree(values){
@@ -41,22 +41,30 @@ export function createInspector({canvas,active,audio,advance}){
         cache.set(id,markup);find(id).innerHTML=markup;
     }
     function overlay(){
+        if(map.width!==canvas.width || map.height!==canvas.height){
+            map.width=canvas.width||LOGICAL_W;
+            map.height=canvas.height||LOGICAL_H;
+        }
+        ctx.setTransform(1,0,0,1,0,0);
         ctx.clearRect(0,0,map.width,map.height);
         if(!graph || !open)return;
+        ctx.save();
+        applyCameraTransform(ctx,map.width,map.height);
         const {order,start,path}=graph;
         const frontier=new Set([key(...start)]);
         for(let i=0;i<step;i++){
             const [x,y]=order[i],id=key(x,y);frontier.delete(id);
-            ctx.fillStyle=`hsla(${215-150*i/Math.max(1,order.length-1)},85%,62%,.53)`;
-            ctx.fillRect(LEFT+x*CELL+4,TOP+y*CELL+4,CELL-8,CELL-8);
+            ctx.fillStyle=`hsla(${215-150*i/Math.max(1,order.length-1)},85%,62%,.48)`;
+            traceDiamond(ctx,x,y);ctx.fill();
             for(const [nx,ny] of graph.added[i])frontier.add(key(nx,ny));
         }
-        ctx.strokeStyle="#81ffed";ctx.lineWidth=5;
-        for(const id of frontier)ctx.strokeRect(LEFT+(id%16)*CELL+9,TOP+Math.floor(id/16)*CELL+9,CELL-18,CELL-18);
+        ctx.strokeStyle="#81ffed";ctx.lineWidth=3.5;
+        for(const id of frontier){traceDiamond(ctx,id%COLS,Math.floor(id/COLS));ctx.stroke();}
         if(step===order.length){
-            ctx.strokeStyle="#ffd77e";ctx.lineWidth=6;ctx.beginPath();
-            path.forEach(([x,y],i)=>i?ctx.lineTo(worldX(x),worldY(y)):ctx.moveTo(worldX(x),worldY(y)));ctx.stroke();
+            ctx.strokeStyle="#ffd77e";ctx.lineWidth=5;ctx.beginPath();
+            path.forEach(([x,y],i)=>{const pt=cellCenter(x,y);i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y);});ctx.stroke();
         }
+        ctx.restore();
         find("graph-stats").textContent=`Step ${step}/${order.length} · Frontier ${frontier.size} · Final cost ${graph.cost}`;
     }
     for(const panel of root.querySelectorAll("[data-group]")){
@@ -87,6 +95,7 @@ export function createInspector({canvas,active,audio,advance}){
         rect=canvas.getBoundingClientRect();
         const r=find("root")?.getBoundingClientRect();
         anchor=r?{x:r.x+r.width/2,y:r.y+r.height/2}:null;
+        overlay();
     }
     function render(d){
         if(d.graph){
@@ -150,14 +159,18 @@ export function createInspector({canvas,active,audio,advance}){
         }catch(error){if(open)find("caption").textContent=error.message;}
         finally{pending=false;}
     }
+    let camSig = "";
     function frame(now,state){
         if(!open)return;
+        const nextCam=`${CAMERA.zoom.toFixed(3)}:${CAMERA.cx.toFixed(1)}:${CAMERA.cy.toFixed(1)}`;
+        if(nextCam!==camSig){camSig=nextCam;overlay();}
         poll(now);
         const id=data?.heap?.root?.[1],enemy=id==null?null:state.enemies.find(e=>e.id===id);
         const linked=Boolean(anchor&&rect&&enemy);
         wire.style.display=dot.style.display=linked?"":"none";
         if(linked){
-            const x=rect.left+worldX(enemy.x)*rect.width/1600,y=rect.top+worldY(enemy.y)*rect.height/1000;
+            const pt=cellCenter(enemy.x,enemy.y);
+            const {x,y}=logicalToClient(canvas,pt.x,pt.y);
             const dx=x-anchor.x,dy=y-anchor.y;
             wire.style.transform=`translate3d(${anchor.x}px,${anchor.y}px,0) rotate(${Math.atan2(dy,dx)}rad) scaleX(${Math.hypot(dx,dy)})`;
             dot.style.transform=`translate3d(${x-4}px,${y-4}px,0)`;

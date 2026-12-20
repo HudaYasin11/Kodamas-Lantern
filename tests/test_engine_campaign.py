@@ -38,7 +38,7 @@ class TestCampaign(unittest.TestCase):
 
     def test_mini_golem_and_end_screen(self):
         game = GameSession(2)
-        game.wave = 6
+        game.wave = 5
         game.wave_queue.enqueue("blight_golem")
         game._spawn()
         mini, = game.enemies.values()
@@ -52,4 +52,40 @@ class TestCampaign(unittest.TestCase):
         self.assertEqual(state["result"]["stars"], 3)
         self.assertEqual(len(state["result"]["top_five"]), 5)
         self.assertEqual(game.leaderboard.size(), 6)
+
+    def test_round3_duel_kael_vs_boss(self):
+        game = GameSession(3)
+        game.start_duel()
+        self.assertTrue(game.duel_active)
+        self.assertEqual(game.phase, Phase.COMBAT)
+        boss, = game.enemies.values()
+        self.assertEqual(boss.role, "boss")
+        start_hp = boss.hp
+        for _ in range(45):
+            game.set_duel_input(0.0, 0.0, *boss.position, True)
+            game._step()
+        self.assertLess(boss.hp, start_hp)
+        boss.hp = 100.0
+        game.kael_cooldown = 0.0
+        for _ in range(45):
+            if boss.id in game.enemies:
+                game.set_duel_input(0.0, 0.0, *boss.position, True)
+            game._step()
+            if game.phase == Phase.VICTORY:
+                break
+        self.assertEqual(game.phase, Phase.VICTORY)
+        self.assertIsNotNone(game.result)
+
+        game.new_game(3)
+        game.set_duel_finale(True)
+        game.wave = len(game.level.waves)
+        game.phase = Phase.COMBAT
+        game._step()
+        self.assertTrue(game.duel_active)
+        self.assertEqual(game.phase, Phase.COMBAT)
+
+        game.new_game(3)
+        game.start_duel()
+        game._damage_kael(100.0)
+        self.assertEqual(game.phase, Phase.DEFEAT)
 

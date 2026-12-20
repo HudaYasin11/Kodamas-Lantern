@@ -14,7 +14,7 @@ class TestPlacement(unittest.TestCase):
         game = GameSession()
         for event_type in ("tower_placed", "tower_undone"):
             if event_type == "tower_placed":
-                self.assertTrue(game.place_tower(4, 5, "glow_lantern"))
+                self.assertTrue(game.place_tower(5, 4, "glow_lantern"))
             else:
                 game.undo()
             event, = game.get_events()
@@ -27,13 +27,13 @@ class TestPlacement(unittest.TestCase):
         game = GameSession()
         api = GameAPI(game)
         before = api.get_snapshot()
-        preview = game.preview_place(5, 5)
+        preview = game.preview_place(5, 4)
         self.assertTrue(preview["valid"])
-        self.assertNotIn((5, 5), preview["path"])
+        self.assertNotIn((5, 4), preview["path"])
         self.assertEqual(api.get_snapshot(), before)
         self.assertEqual(api.get_events(), [])
-        self.assertTrue(game.place_tower(5, 5, "glow_lantern"))
-        self.assertEqual(game.graph.get_tile(5, 5), TILE_BLOCKED)
+        self.assertTrue(game.place_tower(5, 4, "glow_lantern"))
+        self.assertEqual(game.graph.get_tile(5, 4), TILE_BLOCKED)
         self.assertEqual(game.essence, before["essence"] - 60)
         self.assertEqual(api.get_snapshot()["undo_depth"], 1)
         self.assertEqual(game.path, preview["path"])
@@ -58,14 +58,14 @@ class TestPlacement(unittest.TestCase):
         enemy = next(iter(game.enemies.values()))
         old_position = enemy.position
         old_route = enemy.route[:]
-        self.assertIn((5, 5), old_route)
-        self.assertFalse(game.preview_place(1, 5)["valid"])
-        self.assertTrue(game.place_tower(5, 5, "glow_lantern"))
-        self.assertNotIn((5, 5), enemy.route)
+        self.assertIn((5, 4), old_route)
+        self.assertFalse(game.preview_place(0, 8)["valid"])
+        self.assertTrue(game.place_tower(5, 4, "glow_lantern"))
+        self.assertNotIn((5, 4), enemy.route)
         self.assertEqual(enemy.position, old_position)
         self.assertEqual(enemy.route[-1], game.level.goal)
         game.undo()
-        self.assertEqual(game.graph.get_tile(5, 5), TILE_GRASS)
+        self.assertEqual(game.graph.get_tile(5, 4), TILE_GRASS)
         self.assertEqual(enemy.route, old_route)
         self.assertEqual(enemy.position, old_position)
 

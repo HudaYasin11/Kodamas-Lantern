@@ -39,8 +39,10 @@ export function createCampaign(actions){
         const state=actions.snapshot();
         if(!state.skills)return;
         open("skills","Lantern skill tree");
-        body.append(element("p",`Spirit Essence · ${state.essence}`));
+        const essence=element("p",`Spirit Essence · ${state.essence}`,"essence-pill");
+        body.append(essence);
         const status=element("p");status.setAttribute("role","status");
+        const branchTheme={glow_lantern:"root",frost_bell_chime:"frost",blizzard_spire:"frost",ember_brazier:"ember",astral_mirror:"ember"};
         function branch(node,parentReady){
             const [id,name,cost,owned]=node;
             const li=element("li"),available=parentReady&&cost<=state.essence;
@@ -51,6 +53,9 @@ export function createCampaign(actions){
                 catch(error){skills();body.querySelector('[role="status"]').textContent=error.message;}
             },owned||!available);
             b.className=owned?"skill-owned":available?"skill-ready":"";
+            b.dataset.skillId=id;
+            b.dataset.branch=branchTheme[id]||"root";
+            b.dataset.state=owned?"owned":available?"ready":"locked";
             const children=node[8];
             if(children.length){
                 const list=element("ul");for(const child of children)list.append(branch(child,owned));
@@ -60,7 +65,7 @@ export function createCampaign(actions){
         }
         const tree=element("ul",undefined,"skill-branches");
         tree.append(branch(state.skills,true));body.append(tree,status);
-        button(body,"Back to building",close);
+        button(body,"Back to building",close).className="parchment-close";
     }
     function pause(){
         open("pause","Paused");

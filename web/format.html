@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kodama’s Lantern · Gate &amp; Shrine Format Screen</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101b18; color: #f3eedc; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; grid-template-columns: 1fr 330px; gap: 12px; padding: 12px; }
+@media (max-width: 980px) { body { grid-template-columns: 1fr; } }
+.stage-wrap { display: grid; place-items: center; background: #0a1512; border: 1px solid #3e5348; border-radius: 10px; overflow: hidden; min-height: 460px; position: relative; }
+canvas { width: 100%; height: 100%; max-height: calc(100dvh - 24px); aspect-ratio: 16 / 10; object-fit: contain; cursor: grab; display: block; }
+canvas.dragging { cursor: grabbing; }
+.sidebar { background: #172822; border: 1px solid #3e5348; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; max-height: calc(100dvh - 24px); overflow: auto; }
+h1 { margin: 0; font: 600 18px Georgia, serif; color: #f6d282; }
+h2 { margin: 0 0 6px; font-size: 13px; color: #bce7d9; text-transform: uppercase; letter-spacing: .05em; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+button, select { font: inherit; font-size: 13px; color: inherit; background: #243831; border: 1px solid #3e5348; border-radius: 7px; padding: 6px 10px; cursor: pointer; }
+button:hover { background: #365245; }
+button.active, button.primary { background: #f6d282; color: #1d1a12; border-color: #f6d282; font-weight: 650; }
+.card { border: 1px solid #32473d; border-radius: 8px; padding: 10px; background: #12201b; display: grid; gap: 8px; }
+label.ctrl { display: grid; grid-template-columns: 56px 1fr 48px; align-items: center; gap: 6px; font-size: 12px; color: #c7d6cd; }
+label.ctrl input[type="range"] { width: 100%; accent-color: #f6d282; }
+label.ctrl output { text-align: right; font-variant-numeric: tabular-nums; font-family: monospace; }
+label.chk { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+textarea { width: 100%; height: 150px; background: #0c1713; color: #d9efe5; border: 1px solid #3e5348; border-radius: 6px; padding: 8px; font: 11px/1.4 monospace; resize: vertical; }
+.hint { font-size: 12px; color: #9eb3a8; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="stage-wrap">
+    <canvas id="stage" width="1600" height="1000"></canvas>
+</div>
+<aside class="sidebar">
+    <div>
+        <h1>Gate &amp; Shrine Format</h1>
+        <p class="hint">Drag to move, scroll mouse wheel to zoom, arrow keys to nudge (Shift = 10px). When done, click <b>Copy JSON</b> and paste it to me.</p>
+    </div>
+
+    <div class="card">
+        <h2>Round</h2>
+        <div class="row" id="round-tabs">
+            <button data-round="1" class="active">Round 1</button>
+            <button data-round="2">Round 2</button>
+            <button data-round="3">Round 3</button>
+        </div>
+        <div class="row">
+            <label class="chk"><input type="checkbox" id="show-grid"> Grid (D)</label>
+            <label class="chk"><input type="checkbox" id="show-rim" checked> Front rim</label>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Active Item</h2>
+        <div class="row" id="target-tabs">
+            <button data-target="gate" class="active">Torii Gate</button>
+            <button data-target="shrine">Shrine / Tree</button>
+        </div>
+
+        <div class="row">
+            <label class="chk"><input type="checkbox" id="item-flip"> Flip H</label>
+            <label class="chk"><input type="checkbox" id="item-behind"> Behind front rim</label>
+        </div>
+
+        <div id="gate-opts" class="row">
+            <label class="chk"><input type="checkbox" id="item-enabled" checked> Show on this round</label>
+        </div>
+
+        <div id="shrine-opts" class="row" hidden>
+            <label style="font-size:12px;">Sprite:
+                <select id="shrine-sprite">
+                    <option value="shrine">Heart-Tree (shrine.png)</option>
+                    <option value="shrine2">Mossy Hollow (shrine2.png)</option>
+                    <option value="shrine3">Round 3 Siege Tree (shrine3.png)</option>
+                    <option value="none">None</option>
+                </select>
+            </label>
+        </div>
+
+        <label class="ctrl">X <input id="ctrl-x" type="range" min="-200" max="1600" step="1"><output id="out-x"></output></label>
+        <label class="ctrl">Y <input id="ctrl-y" type="range" min="-200" max="1000" step="1"><output id="out-y"></output></label>
+        <label class="ctrl">Zoom <input id="ctrl-scale" type="range" min="40" max="700" step="1"><output id="out-scale"></output></label>
+    </div>
+
+    <div class="card">
+        <div class="row" style="justify-content:space-between;">
+            <h2 style="margin:0;">Export Config</h2>
+            <div class="row">
+                <button id="reset-round">Reset Round</button>
+                <button id="copy-json" class="primary">Copy JSON</button>
+            </div>
+        </div>
+        <textarea id="json-out" readonly></textarea>
+        <small id="copy-status" class="hint"></small>
+    </div>
+</aside>
+<script type="module" src="js/format.js?v=3d7"></script>
+</body>
+</html>

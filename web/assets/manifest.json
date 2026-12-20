@@ -1,7 +1,7 @@
 {
-  "level1": "backgrounds/supplied/NewBackground.webp",
-  "level2": "backgrounds/supplied/round2.webp",
-  "level3": "backgrounds/supplied/round3.webp",
+  "level1": "board3d/level1_floor.png",
+  "level2": "board3d/level2_floor.png",
+  "level3": "board3d/level3_floor.png",
   "kael": "sprites/kael.png",
   "pip": "sprites/pip.png",
   "glow_lantern_lit": "sprites/glow_lantern_lit.png",
@@ -10,8 +10,10 @@
   "blight_golem_1": "sprites/blight_golem_1.png",
   "wisp_phantom_1": "sprites/wisp_phantom_1.png",
   "soot_skitterer_1": "sprites/soot_skitterer_1.png",
-  "shrine": "sprites/shrine.svg",
-  "gate": "sprites/gate.svg",
+  "shrine": "sprites/shrine.png",
+  "shrine2": "sprites/shrine2.png",
+  "shrine3": "sprites/shrine3.png",
+  "gate": "sprites/gate.png",
   "glow_lantern_unlit": "sprites/glow_lantern_unlit.png",
   "frost_bell_unlit": "sprites/frost_bell_unlit.png",
   "ember_brazier_unlit": "sprites/ember_brazier_unlit.png",
@@ -40,5 +42,9 @@
   "intro_layer_4": "backgrounds/intro-supplied/lantern-glade.jpg",
   "intro_layer_5": "backgrounds/intro-supplied/ruins-glade.jpg",
   "intro_layer_6": "backgrounds/intro-supplied/forest-composition.jpg",
-  "golden_spark_scene": "backgrounds/intro-supplied/golden-spark.jpg"
+  "golden_spark_scene": "backgrounds/intro-supplied/golden-spark.jpg",
+  "intro_scene_0": "backgrounds/intro/valley-mist.gif",
+  "intro_scene_1": "backgrounds/intro/heart-tree.gif",
+  "intro_scene_2": "backgrounds/intro/torii-spirits.gif",
+  "intro_scene_3": "backgrounds/intro/kael-pip.gif"
 }

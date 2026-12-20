@@ -12,6 +12,7 @@ def main() -> None:
         for directory in ("dsa_core", "engine")
         for source in (ROOT / directory).rglob("*.py")
     )
+    sources.append("web/assets/maps/maps.json")
     output = ROOT / "web" / "python-manifest.json"
     output.write_text(json.dumps(sources, indent=2) + "\n", encoding="utf-8")
     print(f"Manifest: {len(sources)} Python files")

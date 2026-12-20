@@ -1,14 +1,14 @@
 import {installSettings} from "./settings.js";
-import {createInspector} from "./xray.js";
-import {createCampaign} from "./campaign.js";
-import {MAZE, sealed, roundCamera, roundCard} from "./maze.js";
-import {createIntro, TIMING} from "./intro.js";
+import {createInspector} from "./xray.js?v=3d19";
+import {createCampaign} from "./campaign.js?v=3d11";
+import {MAZE, sealed, roundCamera, roundCard} from "./maze.js?v=3d7";
+import {createIntro, TIMING} from "./intro.js?v=3d10";
 import { AudioManager, installAudioControls } from "./audio.js";
-import { loadAssets } from "./assets.js";
+import { loadAssets } from "./assets.js?v=3d7";
 import * as bridge from "./bridge.js";
-import { createRenderer } from "./renderer.js";
-import { bindInput, TOWERS } from "./input.js";
-import { selectTower, showEvents, showStatus, updateHud } from "./hud.js";
+import { createRenderer } from "./renderer.js?v=3d19";
+import { bindInput, TOWERS } from "./input.js?v=3d19";
+import { selectTower, showEvents, showStatus, updateHud } from "./hud.js?v=3d14";
 import { Scene, SceneManager } from "./scenes.js";
 
 const STEP_MS = 1000 / 30;
@@ -35,6 +35,8 @@ let mutating = false;
 let selected = TOWERS[0];
 let hover;
 let previewAt = -Infinity;
+let debugGrid = false;
+let duelCtrl = { mx: 0, my: 0, ax: 12, ay: 5, shoot: false };
 let tutorial=false, generation=0, lessonTimer, sealTile="";
 const lessonUI=byId("maze-tutorial");
 function stopLesson(){
@@ -104,17 +106,28 @@ function present(snapshot,events,steps){
             roundCamera(canvas);roundCard("WAVE "+event.wave+" · "+current.level.name.toUpperCase());
         }
         if(event.type==="boss_warning"){
-            roundCard("WARNING · BLIGHT GOLEM");
-            showStatus("The boss approaches. Protect the Shrine from a fatal breach.");
+            if(current.duel?.active){
+                campaign.close();
+                frameRevision=-1;
+                duelCtrl={mx:0,my:0,ax:13,ay:5,shoot:false};
+                roundCard("BOSS DUEL · KAEL VS BLIGHT GOLEM");
+                showStatus("1-on-1 Boss Duel: Move Kael (WASD/Arrows), aim & Click (or Space) to fire Spirit Bolts!");
+            }else{
+                roundCard("WARNING · BLIGHT GOLEM");
+                showStatus("The boss approaches. Protect the Shrine from a fatal breach.");
+            }
         }
         if(event.type==="boss_enraged"){
             roundCard("BLIGHT GOLEM · PHASE II");
-            showStatus("The Golem accelerates and sheds Soot-Skitterers.");
+            showStatus(current.duel?.active
+                ? "The Boss is ENRAGED! Dodge Blight Orbs behind walls and keep firing!"
+                : "The Golem accelerates and sheds Soot-Skitterers.");
         }
         if(event.type==="wave_cleared" && current.phase==="WAVE_CLEAR")campaign.skills();
     }
     if(current.result && campaign.screen!=="result")campaign.result(current);
-    byId("skill-tree").disabled=tutorial||paused||!["PLANNING","WAVE_CLEAR"].includes(current.phase);
+    const canSkill = ["PLANNING","WAVE_CLEAR"].includes(current.phase) || Boolean(current.duel?.active);
+    byId("skill-tree").disabled=tutorial||paused||!canSkill||Boolean(current.result);
 }
 
 // Serialize player commands and simulation changes so a snapshot always
@@ -152,8 +165,10 @@ function pause() {
     updateHud(current, paused, mutating);
 }
 
-bindInput(canvas, {
+const inputControls = bindInput(canvas, {
     active:()=>active()&&(!campaign.open||campaign.screen==="pause"),
+    isDuel:()=>Boolean(current?.duel?.active),
+    duel(next) { duelCtrl = next; },
     hover(tile) {
         if (tile?.x === hover?.x && tile?.y === hover?.y) return;
         if(tutorial)return;
@@ -175,6 +190,10 @@ bindInput(canvas, {
         mutate(bridge.startWave);
     },
     pause,
+    debugGrid: () => {
+        debugGrid = !debugGrid;
+        showStatus(debugGrid ? "Debug grid ON (press D to hide)." : "");
+    },
     select(type) {
         selected = type;
         selectTower(type);
@@ -235,7 +254,10 @@ async function startRound(levelId){
                 canvas.getAnimations().forEach(a=>a.cancel());
                 inspector.close();inspector.reset();
                 await bridge.newGame(levelId);
+                if (levelId === 3) await bridge.setDuelFinale(true);
+                duelCtrl = { mx: 0, my: 0, ax: 12, ay: 5, shoot: false };
                 draw.reset();
+                inputControls.syncCameraUi("overview");
                 paused = false;
                 accumulated = 0;
                 hover = null;
@@ -249,6 +271,7 @@ async function startRound(levelId){
                 announceRound();
                 audio.play("terrain");
                 if (current.level.id === 1) showStatus("Choose a lantern (1, 2, 3), hover to preview the route, then click to build.");
+                if (current.level.id === 3) showStatus("Survive 7 waves on the Siege Maze to unlock the 1-on-1 Boss Duel!");
             });
         } catch (error) {
             byId("menu-status").textContent = error.message;
@@ -261,11 +284,14 @@ function updateEngine(steps, target) {
     inFlight = true;
     queue(async () => {
         try {
-            if (steps && active() && !paused) {
+            if (steps && active() && !paused && !campaign.open) {
+                if (current?.duel?.active) {
+                    await bridge.duelInput(duelCtrl.mx, duelCtrl.my, duelCtrl.ax, duelCtrl.ay, duelCtrl.shoot);
+                }
                 const packet=await bridge.combatFrame(steps * STEP_MS,frameRevision);
                 frameRevision=packet.revision;
                 if(!packet.snapshot.tiles){
-                    for(const name of ["tiles","path","buildable"])packet.snapshot[name]=current[name];
+                    for(const name of ["tiles","path","buildable","walls"])packet.snapshot[name]=current[name];
                 }
                 present(packet.snapshot,packet.events,steps);
             }
@@ -309,15 +335,15 @@ function frame(now) {
     }
     if (active() && current) {
         const combat = current.phase === "COMBAT";
-        if (combat && !paused && !draw.stopped()) {
+        if (combat && !paused && !campaign.open && !draw.stopped()) {
             accumulated = Math.min(STEP_MS * MAX_STEPS, accumulated + elapsed*inspector.speed);
         } else {
             accumulated = 0;
         }
 
-        if (!inFlight && !mutating && !paused) {
+        if (!inFlight && !mutating && !paused && !campaign.open) {
             const steps = Math.floor((accumulated + 1e-7) / STEP_MS);
-            const checkHover = hover && (!hover.preview || combat) && now - previewAt >= PREVIEW_MS;
+            const checkHover = !current.duel?.active && hover && (!hover.preview || combat) && now - previewAt >= PREVIEW_MS;
             if (steps || checkHover) {
                 accumulated = Math.max(0, accumulated - steps * STEP_MS);
                 if (checkHover) previewAt = now;
@@ -325,7 +351,7 @@ function frame(now) {
             }
         }
         const blend = Math.max(0, Math.min(1, (now - snapshotAt) / interpolationMs));
-        draw(current, previous, paused ? 1 : blend, hover, paused, selected, settings.reduced, idleSamples >= 20 ? Math.min(60, idleSamples * 1000 / idleMillis) : 60);
+        draw(current, previous, (paused || campaign.open) ? 1 : blend, hover, paused, selected, settings.reduced, idleSamples >= 20 ? Math.min(60, idleSamples * 1000 / idleMillis) : 60, debugGrid, current.duel?.active ? duelCtrl : null);
         inspector.frame(now,current);
     }
     requestAnimationFrame(frame);

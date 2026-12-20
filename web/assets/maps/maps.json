@@ -1,0 +1,1321 @@
+{
+ "round1": {
+  "grid": [
+   ".......#.......G",
+   ".......#........",
+   "...~~..#..###...",
+   "...~~........#..",
+   "..........#.....",
+   "....##...#......",
+   "....##..........",
+   ".....~~..#......",
+   ".....~~.........",
+   "S..............."
+  ],
+  "start": [
+   0,
+   9
+  ],
+  "goal": [
+   15,
+   0
+  ],
+  "a_star_cost": 24,
+  "a_star_path": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    11,
+    0
+   ],
+   [
+    12,
+    0
+   ],
+   [
+    13,
+    0
+   ],
+   [
+    14,
+    0
+   ],
+   [
+    15,
+    0
+   ]
+  ],
+  "walls": [
+   {
+    "col": 7,
+    "row": 0,
+    "sprite": "level1_wall_lantern.png"
+   },
+   {
+    "col": 7,
+    "row": 1,
+    "sprite": "level1_wall_b.png"
+   },
+   {
+    "col": 4,
+    "row": 5,
+    "sprite": "level1_wall_lantern.png"
+   },
+   {
+    "col": 7,
+    "row": 2,
+    "sprite": "level1_wall_b.png"
+   },
+   {
+    "col": 4,
+    "row": 6,
+    "sprite": "level1_wall_lantern.png"
+   },
+   {
+    "col": 5,
+    "row": 5,
+    "sprite": "level1_wall_c.png"
+   },
+   {
+    "col": 5,
+    "row": 6,
+    "sprite": "level1_wall_lantern.png"
+   },
+   {
+    "col": 10,
+    "row": 2,
+    "sprite": "level1_wall_b.png"
+   },
+   {
+    "col": 11,
+    "row": 2,
+    "sprite": "level1_wall_lantern.png"
+   },
+   {
+    "col": 9,
+    "row": 5,
+    "sprite": "level1_wall_a.png"
+   },
+   {
+    "col": 10,
+    "row": 4,
+    "sprite": "level1_wall_lantern.png"
+   },
+   {
+    "col": 12,
+    "row": 2,
+    "sprite": "level1_wall_a.png"
+   },
+   {
+    "col": 9,
+    "row": 7,
+    "sprite": "level1_wall_lantern.png"
+   },
+   {
+    "col": 13,
+    "row": 3,
+    "sprite": "level1_wall_b.png"
+   }
+  ]
+ },
+ "round2": {
+  "grid": [
+   "...#.......#...G",
+   ".#.#.#####.#.##.",
+   ".#...#...#.#..#.",
+   ".#####.#.#.####.",
+   "......~~.#......",
+   ".####.~~.#.####.",
+   ".#....~~.#....#.",
+   ".#.######.####..",
+   ".#.#....~~~.....",
+   "S..#.######....."
+  ],
+  "start": [
+   0,
+   9
+  ],
+  "goal": [
+   15,
+   0
+  ],
+  "a_star_cost": 36,
+  "a_star_path": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    15,
+    1
+   ],
+   [
+    15,
+    0
+   ]
+  ],
+  "walls": [
+   {
+    "col": 1,
+    "row": 1,
+    "sprite": "level2_wall_lantern.png"
+   },
+   {
+    "col": 1,
+    "row": 2,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 0,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 1,
+    "row": 3,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 1,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 2,
+    "row": 3,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 1,
+    "row": 5,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 3,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 1,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 1,
+    "row": 6,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 2,
+    "row": 5,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 4,
+    "row": 3,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 5,
+    "row": 2,
+    "sprite": "level2_wall_lantern.png"
+   },
+   {
+    "col": 6,
+    "row": 1,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 1,
+    "row": 7,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 5,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 3,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 1,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 8,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 4,
+    "row": 5,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 8,
+    "row": 1,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 3,
+    "row": 7,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 7,
+    "row": 3,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 9,
+    "row": 1,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 3,
+    "row": 8,
+    "sprite": "level2_wall_lantern.png"
+   },
+   {
+    "col": 4,
+    "row": 7,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 9,
+    "row": 2,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 0,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 3,
+    "row": 9,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 7,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 3,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 1,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 6,
+    "row": 7,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 9,
+    "row": 4,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 2,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 5,
+    "row": 9,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 7,
+    "sprite": "level2_wall_lantern.png"
+   },
+   {
+    "col": 9,
+    "row": 5,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 3,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 1,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 6,
+    "row": 9,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 8,
+    "row": 7,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 6,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 12,
+    "row": 3,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 14,
+    "row": 1,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 9,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 11,
+    "row": 5,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 3,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 2,
+    "sprite": "level2_wall_lantern.png"
+   },
+   {
+    "col": 8,
+    "row": 9,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 10,
+    "row": 7,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 12,
+    "row": 5,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 14,
+    "row": 3,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 9,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 7,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 5,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 10,
+    "row": 9,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 12,
+    "row": 7,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 14,
+    "row": 5,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 7,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 6,
+    "sprite": "level2_wall_lantern.png"
+   }
+  ]
+ },
+ "round3": {
+  "grid": [
+   ".#.....#......#G",
+   ".#.###.#.####.#.",
+   ".#.#...#.#..#.#.",
+   ".#.#.###.#.##.#.",
+   "...#.#...#.#..#.",
+   ".###.#.###.#.##.",
+   ".#...#.#...#....",
+   ".#.###.#.###.##.",
+   ".#.....#.~~~....",
+   "S.#####..~~~.##."
+  ],
+  "start": [
+   0,
+   9
+  ],
+  "goal": [
+   15,
+   0
+  ],
+  "a_star_cost": 62,
+  "a_star_path": [
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    11,
+    0
+   ],
+   [
+    12,
+    0
+   ],
+   [
+    13,
+    0
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    15,
+    1
+   ],
+   [
+    15,
+    0
+   ]
+  ],
+  "walls": [
+   {
+    "col": 1,
+    "row": 0,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 1,
+    "row": 1,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 2,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 3,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 1,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 3,
+    "row": 2,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 4,
+    "row": 1,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 5,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 3,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 1,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 1,
+    "row": 6,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 2,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 3,
+    "row": 4,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 7,
+    "row": 0,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 7,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 5,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 3,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 1,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 8,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 5,
+    "row": 4,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 6,
+    "row": 3,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 7,
+    "row": 2,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 7,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 3,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 9,
+    "row": 1,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 2,
+    "row": 9,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 4,
+    "row": 7,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 5,
+    "row": 6,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 2,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 10,
+    "row": 1,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 9,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 7,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 5,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 9,
+    "row": 3,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 1,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 4,
+    "row": 9,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 7,
+    "row": 6,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 8,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 4,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 12,
+    "row": 1,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 9,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 7,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 9,
+    "row": 5,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 3,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 12,
+    "row": 2,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 14,
+    "row": 0,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 6,
+    "row": 9,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 7,
+    "row": 8,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 11,
+    "row": 4,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 12,
+    "row": 3,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 14,
+    "row": 1,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 7,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 14,
+    "row": 2,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 10,
+    "row": 7,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 11,
+    "row": 6,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 14,
+    "row": 3,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 11,
+    "row": 7,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 5,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 4,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 14,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 7,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 7,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 13,
+    "row": 9,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 9,
+    "sprite": "level3_wall_c.png"
+   }
+  ]
+ },
+ "geometry": {
+  "canvas": [
+   1600,
+   1000
+  ],
+  "tile": [
+   80,
+   36
+  ],
+  "board_top_corner": [
+   670,
+   416
+  ],
+  "rim_height_px": 20,
+  "cell_center": "x = 670 + (col - row) * 40 ; y = 434 + (col + row) * 18",
+  "wall_sprite": {
+   "size": [
+    160,
+    150
+   ],
+   "anchor": [
+    80,
+    104
+   ],
+   "note": "draw with sprite.x = cellX - 80, sprite.y = cellY - 104"
+  },
+  "draw_order": [
+   "levelN_floor.png",
+   "enemies/towers/walls sorted by (col+row)",
+   "levelN_front_rim.png",
+   "fog/glow/UI"
+  ]
+ }
+}

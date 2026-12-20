@@ -13,5 +13,6 @@
   "engine/config.py",
   "engine/levels.py",
   "engine/oplog.py",
-  "engine/session.py"
+  "engine/session.py",
+  "web/assets/maps/maps.json"
 ]
