@@ -1,10 +1,10 @@
-import { loadAssets, halo } from "./assets.js?v=3d7";
+import { loadAssets, halo } from "./assets.js?v=3d22";
 import {
     COLS, LEVEL_LANDMARKS, LOGICAL_H, LOGICAL_W, ROWS, SHRINE2_PLACEMENT,
     TILE_H, TILE_W, WALL_ANCHOR_X, WALL_ANCHOR_Y,
     WALL_SPRITE_H, WALL_SPRITE_W, clientToLogical, viewportFit,
     worldX as X, worldY as Y,
-} from "./field.js?v=3d7";
+} from "./field.js?v=3d22";
 
 const STORAGE_KEY = "kodama.format.layout.v4";
 const byId = id => document.getElementById(id);
@@ -72,7 +72,7 @@ function syncControls() {
 async function boot() {
     const [art, maps] = await Promise.all([
         loadAssets(() => {}),
-        fetch("./assets/maps/maps.json?v=3d7", { cache: "no-cache" }).then(r => r.json()),
+        fetch("./assets/maps/maps.json?v=3d8", { cache: "no-cache" }).then(r => r.json()),
     ]);
     const popGlow = halo("#ffd97a");
     const bloom = art.get("glow");

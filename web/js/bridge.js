@@ -63,7 +63,8 @@ async function call(command, ...args) {
     return request(command, args);
 }
 
-export const newGame = levelId => call("newGame", levelId);
+export const newGame = (levelId, lives = null) =>
+    lives === null ? call("newGame", levelId) : call("newGame", levelId, lives);
 export const setDuelFinale = enabled => call("setDuelFinale", enabled);
 export const startDuel = () => call("startDuel");
 export const duelInput = (mx, my, ax, ay, shoot) => call("duelInput", mx, my, ax, ay, shoot);

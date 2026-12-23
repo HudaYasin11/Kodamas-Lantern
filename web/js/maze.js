@@ -1,4 +1,4 @@
-import { cellCenter, logicalToClient } from "./field.js?v=3d7";
+import { cellCenter, logicalToClient } from "./field.js?v=3d22";
 
 // Durations in seconds.
 export const MAZE = Object.freeze({

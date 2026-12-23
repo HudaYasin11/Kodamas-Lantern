@@ -89,3 +89,60 @@ class TestCampaign(unittest.TestCase):
         game._damage_kael(100.0)
         self.assertEqual(game.phase, Phase.DEFEAT)
 
+    def test_campaign_lives_carry_over_and_validate(self):
+        from dsa_core import InvalidActionError
+
+        game = GameSession(1)
+        game.new_game(2, starting_lives=6)
+        self.assertEqual(game.lives, 6)
+        snap = GameAPI(game).get_snapshot()
+        self.assertEqual(snap["lives"], 6)
+        self.assertEqual(snap["kills"], 0)
+        with self.assertRaises(InvalidActionError):
+            game.new_game(2, starting_lives=0)
+        with self.assertRaises(InvalidActionError):
+            game.new_game(2, starting_lives=11)
+
+        game.new_game(3, starting_lives=4)
+        game.start_duel()
+        self.assertEqual(game.lives, 4)
+        self.assertEqual(game.kael_hp, 40.0)
+
+    def test_duel_boss_stays_stationary_and_is_winnable(self):
+        game = GameSession(3)
+        game.start_duel()
+        boss, = game.enemies.values()
+        origin = boss.position
+        for _ in range(180):
+            if boss.id in game.enemies:
+                game.set_duel_input(0.0, 0.0, *boss.position, True)
+            game._step()
+            if boss.id in game.enemies:
+                self.assertEqual(boss.position, origin)
+            if game.phase == Phase.VICTORY:
+                break
+        self.assertEqual(game.phase, Phase.VICTORY)
+
+    def test_lanterns_expire_only_during_combat(self):
+        game = GameSession(1)
+        self.assertTrue(game.place_tower(4, 4, "glow_lantern"))
+        tower = game.towers[(4, 4)]
+        initial_ticks = tower.remaining_ticks
+        # Tick during PLANNING: timer must not count down.
+        game.tick(10_000)
+        self.assertEqual(tower.remaining_ticks, initial_ticks)
+        self.assertIn((4, 4), game.towers)
+
+        # Start combat waves until combat time exceeds tower lifetime.
+        expired_events = []
+        for _ in game.level.waves:
+            game.start_wave()
+            game.get_events()
+            game.tick(60_000)
+            expired_events.extend(e for e in game.get_events() if e["type"] == "tower_expired")
+            if (4, 4) not in game.towers or game.phase == Phase.DEFEAT:
+                break
+        self.assertNotIn((4, 4), game.towers)
+        self.assertFalse(game.graph.is_blocked(4, 4))
+        self.assertTrue(expired_events)
+

@@ -1,12 +1,12 @@
-import { MAZE, unit, sealed, trace, refundOrbs } from "./maze.js?v=3d7";
-import { surface, halo } from "./assets.js?v=3d7";
+import { MAZE, unit, sealed, trace, refundOrbs } from "./maze.js?v=3d22";
+import { surface, halo } from "./assets.js?v=3d22";
 import {
     BOARD_TOP_CORNER, CAMERA, CELL_CENTER_Y_BASE, COLS, LEVEL_LANDMARKS, LOGICAL_H,
     LOGICAL_W, ROWS, SHRINE2_PLACEMENT, SHRINE3_PLACEMENT, TILE_H, TILE_W,
     WALL_ANCHOR_X, WALL_ANCHOR_Y, WALL_SPRITE_H, WALL_SPRITE_W,
     applyCameraTransform, clientToLogical, logicalToClient, resetCamera, screenToCell, stepCamera, viewportFit,
     worldX as X, worldY as Y,
-} from "./field.js?v=3d19";
+} from "./field.js?v=3d22";
 
 const TAU = Math.PI * 2;
 const HALF_W = TILE_W / 2;
@@ -217,6 +217,7 @@ export function createRenderer(canvas, art, debug) {
     function changed(s) {
         if (!staticState || s.level.id !== staticState.level.id || s.towers.length !== staticState.towers.length) return true;
         if (Boolean(s.duel?.active) !== Boolean(staticState.duel?.active)) return true;
+        if ((s.walls?.length || 0) !== (staticState.walls?.length || 0)) return true;
         if (s.path.length !== staticState.path.length) return true;
         for (let i = 0; i < s.towers.length; i++) {
             const a = s.towers[i], b = staticState.towers[i];
@@ -272,6 +273,11 @@ export function createRenderer(canvas, art, debug) {
                     emit("shot", cx, cy - 10, 1, "glow_lantern", kx, ky);
                     kaelCast = .35;
                     refundOrbs(canvas, e.x, e.y);
+                }
+            } else if (e.type === "tower_expired") {
+                if (typeof e.x === "number" && typeof e.y === "number") {
+                    spawnAnim("undo", e.x, e.y, UNDO_S, e.tower_type);
+                    emit("smoke", X(e.x, e.y), Y(e.x, e.y) - 14, 6);
                 }
             } else if (e.type === "wave_started") {
                 kaelCast = .55;
@@ -510,6 +516,54 @@ export function createRenderer(canvas, art, debug) {
             c.globalAlpha = 1;
         }
 
+        // 1b. Crisp tactical board overlay: readable grid lines + true engine swamp pools (cost 3).
+        if (s.tiles) {
+            const isR2 = s.level.id === 2;
+            const isR3 = s.level.id === 3;
+            c.save();
+            c.lineWidth = 1;
+            const gridStroke = isR3
+                ? "rgba(210, 192, 255, 0.22)"
+                : isR2
+                    ? "rgba(196, 238, 206, 0.24)"
+                    : "rgba(245, 236, 186, 0.14)";
+            for (let row = 0; row < s.tiles.length; row++) {
+                const lineTiles = s.tiles[row];
+                for (let col = 0; col < lineTiles.length; col++) {
+                    const t = lineTiles[col];
+                    if (t === "blocked") continue;
+                    const cx = X(col, row), cy = Y(col, row);
+                    drawDiamondAt(c, cx, cy, 1);
+                    if (t === "swamp") {
+                        c.fillStyle = isR3
+                            ? "rgba(86, 56, 138, 0.52)"
+                            : isR2
+                                ? "rgba(38, 128, 118, 0.46)"
+                                : "rgba(44, 112, 108, 0.36)";
+                        c.fill();
+                        c.strokeStyle = isR3
+                            ? "rgba(182, 146, 255, 0.55)"
+                            : "rgba(128, 224, 206, 0.52)";
+                        c.stroke();
+                        // Tiny shimmering marsh ripple so cost-3 swamp reads instantly
+                        const rShift = Math.sin(clock * 2.1 + col * 1.7 + row * 1.3) * 1.5;
+                        c.strokeStyle = isR3 ? "rgba(215, 190, 255, 0.35)" : "rgba(190, 248, 236, 0.38)";
+                        c.beginPath();
+                        c.ellipse(cx, cy + rShift * 0.3, 14 + rShift, 6 + rShift * 0.3, 0, 0, TAU);
+                        c.stroke();
+                    } else if (isR2 || isR3) {
+                        c.fillStyle = isR3
+                            ? ((col + row) % 2 ? "rgba(38, 30, 62, 0.16)" : "rgba(84, 68, 122, 0.12)")
+                            : ((col + row) % 2 ? "rgba(24, 52, 42, 0.14)" : "rgba(88, 138, 98, 0.10)");
+                        c.fill();
+                        c.strokeStyle = gridStroke;
+                        c.stroke();
+                    }
+                }
+            }
+            c.restore();
+        }
+
         // 2. Golden A* trail on the floor + hover highlight diamond (or Duel aim reticle).
         const isDuel = Boolean(s.duel?.active);
         const path = s.path;
@@ -581,16 +635,19 @@ export function createRenderer(canvas, art, debug) {
                 c.restore();
             }
         } else if (duelAim) {
-            const ax = X(duelAim.ax, duelAim.ay), ay = Y(duelAim.ax, duelAim.ay);
+            const boss = s.enemies.find(e => e.role === "boss");
+            const lockedBoss = boss && Math.hypot(duelAim.ax - boss.x, duelAim.ay - boss.y) < 0.05;
+            const ax = X(duelAim.ax, duelAim.ay);
+            const ay = Y(duelAim.ax, duelAim.ay) - (lockedBoss ? 68 : 0);
             c.save();
-            c.strokeStyle = "#ffe68a";
-            c.lineWidth = 2.2;
+            c.strokeStyle = lockedBoss ? "#ff8b78" : "#ffe68a";
+            c.lineWidth = lockedBoss ? 2.8 : 2.2;
             c.beginPath();
-            c.arc(ax, ay, 14, 0, TAU);
-            c.moveTo(ax - 20, ay); c.lineTo(ax - 7, ay);
-            c.moveTo(ax + 7, ay); c.lineTo(ax + 20, ay);
-            c.moveTo(ax, ay - 20); c.lineTo(ax, ay - 7);
-            c.moveTo(ax, ay + 7); c.lineTo(ax, ay + 20);
+            c.arc(ax, ay, lockedBoss ? 20 : 14, 0, TAU);
+            c.moveTo(ax - 26, ay); c.lineTo(ax - 9, ay);
+            c.moveTo(ax + 9, ay); c.lineTo(ax + 26, ay);
+            c.moveTo(ax, ay - 26); c.lineTo(ax, ay - 9);
+            c.moveTo(ax, ay + 9); c.lineTo(ax, ay + 26);
             c.stroke();
             c.restore();
         }
@@ -840,10 +897,22 @@ export function createRenderer(canvas, art, debug) {
                     popAlpha = Math.min(1, u * 2.2);
                 }
                 c.save();
-                c.globalAlpha = popAlpha;
+                const hasTimer = typeof a.ttl === "number" && typeof a.max_ttl === "number" && a.max_ttl > 0 && a.ttl < a.max_ttl;
+                const expiringFlicker = hasTimer && a.ttl <= 2.5 ? 0.62 + 0.38 * Math.abs(Math.sin(clock * 16)) : 1;
+                c.globalAlpha = popAlpha * expiringFlicker;
                 shadow(c, slot.x, slot.y + 4, 22 * popScale);
                 if (tiers.has(a.type) || a.level > 1) c.drawImage(bloom, slot.x - 36, slot.y - 52, 72, 64);
                 sprite(c, images[Number(lit)], slot.x, slot.y + 6 + popY, (76 - kick * 52) * popScale, 62 * popScale);
+                if (hasTimer) {
+                    const ratio = Math.max(0, Math.min(1, a.ttl / a.max_ttl));
+                    const barW = 34, barH = 4;
+                    const barX = slot.x - barW / 2, barY = slot.y + 10;
+                    c.globalAlpha = 0.92;
+                    c.fillStyle = "rgba(10, 18, 16, 0.85)";
+                    c.fillRect(barX - 1, barY - 1, barW + 2, barH + 2);
+                    c.fillStyle = a.ttl <= 3.5 ? "#ff6b57" : a.ttl <= 7 ? "#f4bd58" : "#ffe694";
+                    c.fillRect(barX, barY, barW * ratio, barH);
+                }
                 c.restore();
             } else if (slot.kind === 1) {
                 const anim = slot.anim;
@@ -863,9 +932,24 @@ export function createRenderer(canvas, art, debug) {
                 const bob = cycleFrames.length === 1 ? Math.sin(phase) * 2.5 : 0;
                 const img = cycleFrames[Math.floor(phase) % cycleFrames.length];
                 const baseH = e.type === "blight_golem" ? 86 : 52;
-                const scaleFactor = e.role === "mini" ? .75 : e.role === "boss" ? 1.42 : 1;
+                const scaleFactor = e.role === "mini" ? .75 : e.role === "boss" ? (duel ? 1.62 : 1.42) : 1;
                 const height = baseH * scaleFactor * (1 + bob * .009);
                 const width = height * (img.width / Math.max(1, img.height)) * (1 - bob * .018);
+                if (duel && e.role === "boss") {
+                    // Dramatic pulsing arena ring beneath the Elder Blight Golem so he stands out clearly
+                    const ringPulse = 1 + 0.08 * Math.sin(clock * 4.2);
+                    c.save();
+                    c.strokeStyle = e.enraged ? "#ff6856" : "#d8a8ff";
+                    c.lineWidth = 3;
+                    c.globalAlpha = 0.78;
+                    c.beginPath();
+                    c.ellipse(slot.x, slot.y + 4, 48 * ringPulse, 22 * ringPulse, 0, 0, TAU);
+                    c.stroke();
+                    c.globalCompositeOperation = "lighter";
+                    c.globalAlpha = 0.45;
+                    c.drawImage(scoutBad, slot.x - 66, slot.y - 44, 132, 88);
+                    c.restore();
+                }
                 c.drawImage(shadowStamp, slot.x - 20 * scaleFactor, slot.y - 4, 40 * scaleFactor, 15 * scaleFactor);
                 if (e.enraged) {
                     c.save();
@@ -926,6 +1010,14 @@ export function createRenderer(canvas, art, debug) {
                 sprite(c, art.get("kael"), 0, slot.y + 8 - castBounce + idleBob, 138, 120);
                 c.restore();
                 if (duel) {
+                    c.save();
+                    c.strokeStyle = "#6bf0b4";
+                    c.lineWidth = 2.4;
+                    c.globalAlpha = 0.75;
+                    c.beginPath();
+                    c.ellipse(slot.x, slot.y + 6, 30, 14, 0, 0, TAU);
+                    c.stroke();
+                    c.restore();
                     const kw = 58;
                     const kpct = Math.max(0, Math.min(1, duel.kael.hp / Math.max(1, duel.kael.max_hp)));
                     const ky = slot.y - 134;
@@ -1064,6 +1156,12 @@ export function createRenderer(canvas, art, debug) {
             lighting(shrineLightX, shrineLightY, s.level.id === 2 ? 195 + 14 * Math.sin(clock * 3.1) : 175, .98);
             lighting(kaelX + 18, kaelY - 62, lit || kaelCast > 0 || duel ? 145 : 110, .92);
             lighting(pipX, pipY - 14, cursor ? 105 : 85, .95);
+            if (duel) {
+                for (let i = 0; i < s.enemies.length; i++) {
+                    const be = s.enemies[i];
+                    if (be.role === "boss") lighting(X(be.x, be.y), Y(be.x, be.y) - 48, 220, 1.0);
+                }
+            }
             if (lit) for (let i = 0; i < s.towers.length; i++) {
                 const a = s.towers[i];
                 lighting(X(a.x, a.y), Y(a.x, a.y) - 10, 125 + 4 * Math.sin(clock * 6 + a.x), .95);

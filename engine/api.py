@@ -1,7 +1,7 @@
 """JSON read interface for a headless game session."""
 
 from typing import Any
-from .config import BALANCE, SHRINE_LIVES
+from .config import BALANCE, SHRINE_LIVES, TICKS_PER_SECOND
 
 from .session import GameSession
 
@@ -26,7 +26,13 @@ class GameAPI:
             "level": {"id": game.level_id, "name": game.level.name,
                       "mood": game.level.mood, "start": game.level.start, "goal": game.level.goal},
             "towers": [
-                {"type": tower.kind, "x": tower.tile[0], "y": tower.tile[1]}
+                {
+                    "type": tower.kind,
+                    "x": tower.tile[0],
+                    "y": tower.tile[1],
+                    "ttl": round(tower.remaining_ticks / TICKS_PER_SECOND, 2),
+                    "max_ttl": round(tower.max_ticks / TICKS_PER_SECOND, 2),
+                }
                 for tower in game.towers.values()
             ],
             "enemies": [
@@ -38,6 +44,7 @@ class GameAPI:
             "projectiles": [projectile.copy() for projectile in game.projectiles],
             "essence": game.essence,
             "lives": game.lives,
+            "kills": game.kills,
             "wave": {"current": game.wave, "total": len(game.level.waves),
                      "pending_spawns": game.wave_queue.size()},
             "undo_depth": game.actions.size(),

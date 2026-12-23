@@ -70,14 +70,14 @@ LEVELS = {
         _MAPS["round2"],
         "marsh",
         BALANCE["starting_essence"][1],
-        ("sswss", "wwswsws", "wwwswwwsssww", "swsswwwgssww", "wwsswwgwwssww"),
+        ("sswss", "swswsws", "sswwsswwssww", "wwswswwswwswws", "swwgwwswwgwssw"),
     ),
     3: _level(
         "Heart-Tree Siege",
         _MAPS["round3"],
         "siege",
         BALANCE["starting_essence"][2],
-        ("ssswwwss", "wwwwsswwwwss", "ssgwwwwsswwwwss", "wwwwssgwwwwsswww",
-         "swwwwgwwwwgsssswww", "sswwwwsswwwwsswwwws", "wwwwssgwwwwsswwwwg"),
+        ("ssswwwss", "swswwswswwsw", "sswwswgswswwsw", "swswwgswswwswsww",
+         "swswgwswswwgwsws", "wwwswgwwwswgwwws", "wwwswgwwwswgwwwg"),
     ),
 }

@@ -1,7 +1,7 @@
 import {
     CAMERA, CAMERA_VIEWS, LOGICAL_H, LOGICAL_W,
     clientToLogical, resetCamera, screenToCell, screenToTileFloat, setCameraTarget, viewportFit,
-} from "./field.js?v=3d19";
+} from "./field.js?v=3d22";
 
 export const TOWERS = ["glow_lantern", "frost_bell", "ember_brazier"];
 
@@ -52,11 +52,13 @@ export function bindInput(canvas, controls) {
         btn.addEventListener("pointerdown", e => e.stopPropagation());
         btn.addEventListener("click", e => {
             e.stopPropagation();
-            const view = CAMERA_VIEWS[btn.dataset.cam];
+            const isAlreadyActive = btn.getAttribute("aria-pressed") === "true" && btn.dataset.cam !== "overview";
+            const targetKey = isAlreadyActive ? "overview" : btn.dataset.cam;
+            const view = CAMERA_VIEWS[targetKey];
             if (!view) return;
-            presetLocked = btn.dataset.cam !== "overview";
+            presetLocked = targetKey !== "overview";
             setCameraTarget(view.zoom, view.cx, view.cy);
-            syncCameraUi(btn.dataset.cam);
+            syncCameraUi(targetKey);
         });
     }
     const camIn = document.getElementById("cam-in");
@@ -93,6 +95,15 @@ export function bindInput(canvas, controls) {
         applyZoom(CAMERA.targetZoom * factor, event.clientX, event.clientY);
     }, { passive: false });
 
+    function updateAim(event) {
+        const pt = clientToLogical(canvas, event.clientX, event.clientY);
+        const fallback = screenToTileFloat(pt.x, pt.y);
+        aimTile = controls.isDuel?.() && controls.resolveDuelAim
+            ? controls.resolveDuelAim(pt, fallback)
+            : fallback;
+        return pt;
+    }
+
     canvas.addEventListener("pointermove", event => {
         if (draggingCam) {
             const rect = canvas.getBoundingClientRect();
@@ -118,8 +129,7 @@ export function bindInput(canvas, controls) {
                 LOGICAL_H * 0.5 + ny * (LOGICAL_H * 0.5 - hh),
             );
         }
-        const pt = clientToLogical(canvas, event.clientX, event.clientY);
-        aimTile = screenToTileFloat(pt.x, pt.y);
+        const pt = updateAim(event);
         if (controls.isDuel?.()) {
             controls.hover(null);
             emitDuel();
@@ -142,8 +152,7 @@ export function bindInput(canvas, controls) {
             return;
         }
         if (!controls.isDuel?.() || event.button !== 0) return;
-        const pt = clientToLogical(canvas, event.clientX, event.clientY);
-        aimTile = screenToTileFloat(pt.x, pt.y);
+        updateAim(event);
         pointerDown = true;
         emitDuel();
     });

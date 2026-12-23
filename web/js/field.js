@@ -32,7 +32,7 @@ export const LEVEL_LANDMARKS = Object.freeze({
     },
     3: {
         gate: { enabled: true, x: -7, y: 243, size: 420, flip: false, behindRim: true },
-        shrine: { sprite: "shrine3", x: 975, y: 84, size: 682, flip: false, behindRim: false },
+        shrine: { sprite: "shrine3", x: 1035, y: 76, size: 640, flip: false, behindRim: false },
     },
 });
 

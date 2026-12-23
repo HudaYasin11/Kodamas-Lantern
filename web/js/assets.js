@@ -1,7 +1,7 @@
 import {
     BOARD_TOP_CORNER, CELL_CENTER_Y_BASE, COLS, LOGICAL_H, LOGICAL_W, ROWS,
     TILE_H, TILE_W, WALL_ANCHOR_X, WALL_ANCHOR_Y, WALL_SPRITE_H, WALL_SPRITE_W,
-} from "./field.js?v=3d7";
+} from "./field.js?v=3d22";
 
 const base = new URL("../assets/", import.meta.url);
 const WALL_TYPES = ["a", "b", "c", "lantern"];
@@ -28,19 +28,30 @@ function substituteWall(spriteName) {
     const c = canvas.getContext("2d");
     const ax = WALL_ANCHOR_X, ay = WALL_ANCHOR_Y;
     const hw = TILE_W / 2, hh = TILE_H / 2;
-    const wallH = 22;
+    const wallH = 18;
     const variant = spriteName.includes("_b") ? 1 : spriteName.includes("_c") ? 2 : 0;
     const hasLantern = spriteName.includes("lantern");
+    const marshTheme = spriteName.startsWith("level2");
     const darkTheme = spriteName.startsWith("level3");
 
-    // Subtle ground contact shadow
-    c.fillStyle = "rgba(9, 17, 14, 0.42)";
+    // Soft ambient contact shadow
+    c.fillStyle = "rgba(6, 13, 12, 0.5)";
     c.beginPath();
-    c.ellipse(ax, ay + 4, hw * 0.92, hh * 0.95, 0, 0, Math.PI * 2);
+    c.ellipse(ax, ay + 5, hw * 0.98, hh * 0.98, 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Base plinth bevel for grounded stone look
+    c.fillStyle = darkTheme ? "#252137" : marshTheme ? "#1f302c" : "#253028";
+    c.beginPath();
+    c.moveTo(ax - hw - 1, ay + 1);
+    c.lineTo(ax, ay + hh + 2);
+    c.lineTo(ax + hw + 1, ay + 1);
+    c.lineTo(ax, ay - hh + 1);
+    c.closePath();
     c.fill();
 
     // Left vertical stone face
-    c.fillStyle = darkTheme ? "#47435c" : "#445448";
+    c.fillStyle = darkTheme ? "#4f476a" : marshTheme ? "#405c56" : "#4b5d4f";
     c.beginPath();
     c.moveTo(ax - hw, ay - wallH);
     c.lineTo(ax, ay + hh - wallH);
@@ -49,8 +60,8 @@ function substituteWall(spriteName) {
     c.closePath();
     c.fill();
 
-    // Right vertical stone face
-    c.fillStyle = darkTheme ? "#353147" : "#303d34";
+    // Right vertical stone face (deeper shadow)
+    c.fillStyle = darkTheme ? "#38314d" : marshTheme ? "#2d433e" : "#354439";
     c.beginPath();
     c.moveTo(ax, ay + hh - wallH);
     c.lineTo(ax + hw, ay - wallH);
@@ -59,8 +70,22 @@ function substituteWall(spriteName) {
     c.closePath();
     c.fill();
 
-    // Mossy grass top face
-    c.fillStyle = darkTheme ? "#58764a" : variant === 1 ? "#779f59" : "#6c9351";
+    // Stone block mortar seam
+    c.strokeStyle = "rgba(18, 22, 24, 0.42)";
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.moveTo(ax - hw, ay - wallH * 0.48);
+    c.lineTo(ax, ay + hh - wallH * 0.48);
+    c.lineTo(ax + hw, ay - wallH * 0.48);
+    c.stroke();
+
+    // Mossy / rune-carved top face
+    const topColor = darkTheme
+        ? (variant === 1 ? "#67578a" : "#5e7558")
+        : marshTheme
+            ? (variant === 1 ? "#5c8c78" : "#6b9968")
+            : (variant === 1 ? "#7ea55d" : "#709753");
+    c.fillStyle = topColor;
     c.beginPath();
     c.moveTo(ax, ay - hh - wallH);
     c.lineTo(ax + hw, ay - wallH);
@@ -69,9 +94,20 @@ function substituteWall(spriteName) {
     c.closePath();
     c.fill();
 
-    // Crisp hand-drawn outline and stone bevel highlights
-    c.strokeStyle = "#16201b";
-    c.lineWidth = 1.6;
+    // Inner stone rim highlight on top face
+    c.strokeStyle = darkTheme ? "rgba(214, 198, 255, 0.36)" : "rgba(232, 244, 210, 0.34)";
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.moveTo(ax, ay - hh - wallH + 3);
+    c.lineTo(ax + hw - 5, ay - wallH);
+    c.lineTo(ax, ay + hh - wallH - 3);
+    c.lineTo(ax - hw + 5, ay - wallH);
+    c.closePath();
+    c.stroke();
+
+    // Crisp hand-drawn outline and edge highlights
+    c.strokeStyle = "#121a17";
+    c.lineWidth = 1.65;
     c.lineJoin = "round";
     c.beginPath();
     c.moveTo(ax, ay - hh - wallH);
@@ -91,42 +127,54 @@ function substituteWall(spriteName) {
     c.lineTo(ax, ay + hh);
     c.stroke();
 
-    // Small Kodama glyph / tuft detail
-    c.strokeStyle = darkTheme ? "#b8b0d8aa" : "#c7dab9aa";
-    c.lineWidth = 1.3;
-    const gx = ax - hw * 0.48, gy = ay - wallH * 0.25 + hh * 0.35;
+    // Carved glowing rune on Round 3, vine motif on Round 2, Kodama chevron on Round 1
+    c.strokeStyle = darkTheme ? "#e2c8ff" : marshTheme ? "#b8f0d8" : "#d6e6c4aa";
+    c.lineWidth = 1.45;
+    const gx = ax - hw * 0.48, gy = ay - wallH * 0.3 + hh * 0.34;
     c.beginPath();
-    c.moveTo(gx - 3, gy + 3);
-    c.lineTo(gx, gy - 2);
-    c.lineTo(gx + 3, gy + 3);
+    c.moveTo(gx - 3.5, gy + 3);
+    c.lineTo(gx, gy - 2.5);
+    c.lineTo(gx + 3.5, gy + 3);
     c.stroke();
-
-    if (variant !== 0) {
-        c.fillStyle = darkTheme ? "#6f925b" : "#89b366";
+    if (darkTheme) {
+        c.fillStyle = "rgba(216, 178, 255, 0.38)";
         c.beginPath();
-        c.ellipse(ax + (variant === 1 ? 8 : -10), ay - wallH - 2, 7, 3.2, 0.2, 0, Math.PI * 2);
+        c.arc(gx, gy + 0.5, 5.5, 0, Math.PI * 2);
+        c.fill();
+    }
+
+    // Lush moss / overhanging vine tuft on top edge
+    c.fillStyle = darkTheme ? "#719468" : marshTheme ? "#78b88a" : "#8eb868";
+    c.beginPath();
+    c.ellipse(ax + (variant === 1 ? 8 : -9), ay - wallH - 2, 7.5, 3.3, variant === 1 ? 0.2 : -0.15, 0, Math.PI * 2);
+    c.fill();
+    if (variant !== 0 || marshTheme) {
+        c.fillStyle = marshTheme ? "#4d8a72" : darkTheme ? "#587250" : "#6c934c";
+        c.beginPath();
+        c.ellipse(ax + (variant === 1 ? -11 : 11), ay - wallH + 3, 5, 2.5, 0.1, 0, Math.PI * 2);
         c.fill();
     }
 
     if (hasLantern) {
-        // Wooden lantern post rising from the top of the block
-        c.strokeStyle = "#261d15";
-        c.fillStyle = "#5c432d";
+        // Wooden lantern post rising cleanly from the shrine block
+        c.strokeStyle = "#21170f";
+        c.fillStyle = "#5f432c";
         c.lineWidth = 1.4;
-        c.fillRect(ax - 2, ay - wallH - 28, 4, 26);
-        c.strokeRect(ax - 2, ay - wallH - 28, 4, 26);
-        c.fillRect(ax - 2, ay - wallH - 28, 12, 3.5);
-        // Warm lantern glow
-        const glow = c.createRadialGradient(ax + 8, ay - wallH - 18, 1, ax + 8, ay - wallH - 18, 18);
-        glow.addColorStop(0, "rgba(255, 234, 155, 0.95)");
+        c.fillRect(ax - 2, ay - wallH - 22, 4, 20);
+        c.strokeRect(ax - 2, ay - wallH - 22, 4, 20);
+        c.fillRect(ax - 2, ay - wallH - 22, 12, 3.2);
+        // Warm glowing lantern halo
+        const glowColor = darkTheme ? "rgba(255, 208, 128, 0.95)" : "rgba(255, 236, 158, 0.95)";
+        const glow = c.createRadialGradient(ax + 8, ay - wallH - 13, 1, ax + 8, ay - wallH - 13, 18);
+        glow.addColorStop(0, glowColor);
         glow.addColorStop(1, "rgba(255, 196, 86, 0)");
         c.fillStyle = glow;
         c.beginPath();
-        c.arc(ax + 8, ay - wallH - 18, 18, 0, Math.PI * 2);
+        c.arc(ax + 8, ay - wallH - 13, 18, 0, Math.PI * 2);
         c.fill();
-        c.fillStyle = "#ffe694";
-        c.fillRect(ax + 5, ay - wallH - 23, 6, 8);
-        c.strokeRect(ax + 5, ay - wallH - 23, 6, 8);
+        c.fillStyle = "#fff0aa";
+        c.fillRect(ax + 5, ay - wallH - 17, 6, 7.5);
+        c.strokeRect(ax + 5, ay - wallH - 17, 6, 7.5);
     }
 
     return canvas;

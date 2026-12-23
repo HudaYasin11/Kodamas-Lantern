@@ -1,5 +1,5 @@
 import {xraySnapshot} from "./bridge.js";
-import {CAMERA,COLS,LOGICAL_H,LOGICAL_W,applyCameraTransform,cellCenter,logicalToClient,traceDiamond,viewportFit} from "./field.js?v=3d19";
+import {CAMERA,COLS,LOGICAL_H,LOGICAL_W,applyCameraTransform,cellCenter,logicalToClient,traceDiamond,viewportFit} from "./field.js?v=3d22";
 
 const escape=value=>String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const fmt=n=>Number.isInteger(n)?String(n):Number(n).toFixed(2);

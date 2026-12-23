@@ -38,9 +38,13 @@ class Tower:
     heap: MinHeap | MaxHeap = field(init=False)
     cooldown: float = 0.0
     next_refresh: int = 0
+    max_ticks: int = field(init=False)
+    remaining_ticks: int = field(init=False)
 
     def __post_init__(self) -> None:
         self.heap = MaxHeap() if self.blueprint.targets_hp else MinHeap()
+        self.max_ticks = round(BALANCE["tower_lifetime_seconds"] * TICKS_PER_SECOND)
+        self.remaining_ticks = self.max_ticks
 
 
 @dataclass
@@ -91,10 +95,14 @@ class GameSession:
         self.leaderboard = Leaderboard()
         self.new_game(level_id)
 
-    def new_game(self, level_id: int) -> None:
+    def new_game(self, level_id: int, starting_lives: int | None = None) -> None:
         """Reset gameplay state and load one of the three level definitions."""
         if type(level_id) is not int or level_id not in LEVELS:
             raise InvalidActionError(f"Unknown level: {level_id!r}.")
+        if starting_lives is not None and (
+            type(starting_lives) is not int or not 1 <= starting_lives <= SHRINE_LIVES
+        ):
+            raise InvalidActionError(f"Starting lives must be between 1 and {SHRINE_LIVES}.")
         self.level_id = level_id
         self.level = LEVELS[level_id]
         self.graph = WeightedGridGraph(GRID_WIDTH, GRID_HEIGHT)
@@ -132,7 +140,7 @@ class GameSession:
         self._events: list[dict[str, Any]] = []
         self.phase = Phase.PLANNING
         self.essence = self.level.starting_essence
-        self.lives = SHRINE_LIVES
+        self.lives = SHRINE_LIVES if starting_lives is None else starting_lives
         self.wave = 0
         self.kills = 0
         self.score: int | None = None
@@ -144,9 +152,8 @@ class GameSession:
         self.duel_finale = False
         self.kael_x = float(self.level.start[0]) + 1.0
         self.kael_y = float(self.level.start[1])
-        self.kael_hp = 100.0
+        self.kael_hp = min(100.0, float(self.lives * 10))
         self.kael_max_hp = 100.0
-        self.lives = SHRINE_LIVES
         self.kael_cooldown = 0.0
         self.kael_invuln_ticks = 0
         self.kael_facing = 1.0
@@ -256,11 +263,14 @@ class GameSession:
         return False
 
     def undo(self) -> ActionRecord:
-        """Remove the last placed tower and refund its recorded purchase price."""
+        """Remove the last placed live tower and refund its recorded purchase price."""
         if not self._can_build():
             raise InvalidActionError("The game has ended.")
-        action = self.actions.pop()
-        tile = (action.x, action.y)
+        while True:
+            action = self.actions.pop()
+            tile = (action.x, action.y)
+            if tile in self.towers:
+                break
         self.operations.add("stack", "pop", "O(1)", f"Popped the undo stack: removed the lantern at {tile}, refunded {action.cost_paid} essence.")
         del self.towers[tile]
         terrain = TILE_SWAMP if self.level.terrain[action.y][action.x] == "~" else TILE_GRASS
@@ -338,39 +348,38 @@ class GameSession:
         while not self.wave_queue.is_empty():
             self.wave_queue.dequeue()
 
-        # Convert Round 3 into an open Boss Arena with 6 tactical cover pillars.
+        # Keep Round 3's authored mossy stone blocks visible as tactical arena cover.
         for y, row in enumerate(self.level.terrain):
             for x, symbol in enumerate(row):
                 self.graph.set_tile(x, y, TILE_SWAMP if symbol == "~" else TILE_GRASS)
-        pillar_coords = ((4, 3), (4, 6), (7, 2), (8, 7), (11, 3), (11, 6))
-        self.arena_walls = []
-        for idx, (px, py) in enumerate(pillar_coords):
-            sprite_name = f"level3_wall_{'lantern' if idx % 3 == 0 else 'a' if idx % 2 else 'b'}"
-            self.graph.set_tile(px, py, TILE_BLOCKED)
-            self.arena_walls.append((px, py, sprite_name))
+        self.arena_walls = list(self.level.walls)
+        for col, row, _ in self.arena_walls:
+            self.graph.set_tile(col, row, TILE_BLOCKED)
         self.buildable = frozenset()
         self.search_revision += 1
 
         self.wave = len(self.level.waves)
         self.phase = Phase.COMBAT
         self.kael_x = 1.5
-        self.kael_y = 5.0
-        self.kael_hp = 100.0
+        self.kael_y = 4.0
         self.kael_max_hp = 100.0
-        self.lives = SHRINE_LIVES
+        self.kael_hp = max(40.0, min(self.kael_max_hp, float(self.lives * 10)))
         self.kael_cooldown = 0.0
         self.kael_invuln_ticks = 0
         self.kael_facing = 1.0
         self._kael_bolts.clear()
         self._boss_orbs.clear()
-        self._boss_fire_cd = 1.35
+        self._boss_fire_cd = 1.9
         self._boss_repath_tick = 0
         self._spawn_at = 0
-        spawn_tile = (13, 5)
-        route = self._route_between(spawn_tile, (2, 5)) or [spawn_tile, (2, 5)]
+        boss_tile = (9, 4)
+        if self.graph.is_blocked(*boss_tile):
+            self.graph.unblock(*boss_tile, TILE_GRASS)
+            self.arena_walls = [w for w in self.arena_walls if (w[0], w[1]) != boss_tile]
+        route = [boss_tile]
         base = self._blueprint("blight_golem")
-        duel_hp = round(base.hp * 6.4)
-        stats = replace(base, hp=duel_hp, speed=base.speed * 1.05)
+        duel_hp = round(base.hp * 1.6)
+        stats = replace(base, hp=duel_hp, speed=0.0, essence_reward=120)
         self._enemy_id += 1
         boss = Enemy(self._enemy_id, "blight_golem", stats, float(duel_hp), route, 0, 0.0, role="boss")
         self.enemies[boss.id] = boss
@@ -412,6 +421,7 @@ class GameSession:
                 return
         for tower in self.towers.values():
             self._attack(tower)
+        self._tick_tower_lifetimes()
         if self.wave_queue.is_empty() and not self.enemies:
             self._emit("wave_cleared", wave=self.wave)
             if self.wave == len(self.level.waves):
@@ -422,13 +432,39 @@ class GameSession:
             else:
                 self.phase = Phase.WAVE_CLEAR
 
+    def _tick_tower_lifetimes(self) -> None:
+        """Age placed lanterns during combat only and remove expired ones."""
+        expired: list[tuple[Tile, str]] = []
+        for tile, tower in list(self.towers.items()):
+            tower.remaining_ticks -= 1
+            if tower.remaining_ticks <= 0:
+                expired.append((tile, tower.kind))
+                del self.towers[tile]
+                terrain = TILE_SWAMP if self.level.terrain[tile[1]][tile[0]] == "~" else TILE_GRASS
+                self.graph.unblock(*tile, terrain)
+        if not expired:
+            return
+        search = self._search(self.level.start)
+        if search is not None:
+            self._save_search(search)
+            explored = search.explored_order
+        else:
+            explored = []
+        for enemy in self.enemies.values():
+            rerouted = self._route(enemy.replan_tile)
+            if rerouted is not None:
+                enemy.reroute(rerouted)
+        for tile, kind in expired:
+            self.operations.add("stack", "expire", "O(1)", f"Lantern at {tile} burned out after combat duration.")
+            self._emit("tower_expired", x=tile[0], y=tile[1], tower_type=kind, explored_order=explored)
+
     def _step_duel(self) -> None:
         dt = 1.0 / TICKS_PER_SECOND
         mx, my, ax, ay, shoot = self._duel_input
         mag = hypot(mx, my)
         if mag > 1e-6:
             nx, ny = mx / max(1.0, mag), my / max(1.0, mag)
-            speed = 4.6 * dt
+            speed = 5.2 * dt
             tx = self.kael_x + nx * speed
             if self._can_stand_at(tx, self.kael_y):
                 self.kael_x = tx
@@ -464,7 +500,7 @@ class GameSession:
                 continue
             if boss is not None:
                 ex, ey = boss.position
-                if hypot(bx - ex, by - ey) <= 0.9:
+                if hypot(bx - ex, by - ey) <= 1.25:
                     dmg = max(BALANCE["minimum_damage"], 165.0 + self.buffs.damage_bonus - boss.blueprint.defense)
                     boss.hp = max(0.0, boss.hp - dmg)
                     if self.buffs.slow_percent > 0:
@@ -473,9 +509,9 @@ class GameSession:
                     if not boss.enraged and boss.hp <= boss.blueprint.hp * BALANCE["boss_threshold"]:
                         boss.enraged = True
                         self._emit("boss_enraged", enemy_id=boss.id, position=boss.position)
-                        for k in range(6):
-                            ang = k * (6.283185307179586 / 6.0)
-                            self._boss_orbs.append({"x": ex, "y": ey, "vx": cos(ang) * 5.2, "vy": sin(ang) * 5.2})
+                        for k in range(4):
+                            ang = k * (6.283185307179586 / 4.0)
+                            self._boss_orbs.append({"x": ex, "y": ey, "vx": cos(ang) * 3.8, "vy": sin(ang) * 3.8})
                     self._emit("enemy_hit", enemy_id=boss.id, damage=dmg, hp=boss.hp, slow=boss.slow,
                                position=boss.position, enemy_type=boss.kind)
                     if boss.hp <= 0.0:
@@ -491,42 +527,22 @@ class GameSession:
         self._kael_bolts = kept_bolts
 
         if boss is not None:
-            if self._step_number >= self._boss_repath_tick:
-                self._boss_repath_tick = self._step_number + 8
-                b_tile = boss.replan_tile
-                k_tile = (max(0, min(GRID_WIDTH - 1, round(self.kael_x))),
-                          max(0, min(GRID_HEIGHT - 1, round(self.kael_y))))
-                if b_tile != k_tile:
-                    new_route = self._route_between(b_tile, k_tile)
-                    if new_route and len(new_route) >= 2:
-                        boss.reroute(new_route)
-            budget = boss.blueprint.speed * (1.0 - boss.slow / 100.0) * dt
-            if boss.enraged:
-                budget *= BALANCE["boss_speed_factor"]
+            # The Elder Blight Golem stays anchored at its arena perch so Kael can strafe and dodge.
             if boss.slow_ticks:
                 boss.slow_ticks -= 1
                 if not boss.slow_ticks:
                     boss.slow = 0.0
-            while budget > 0 and boss.index + 1 < len(boss.route):
-                cost = self.graph.move_cost(*boss.route[boss.index + 1])
-                edge_remaining = (1.0 - boss.progress) * cost
-                if budget < edge_remaining:
-                    boss.progress += budget / cost
-                    break
-                budget -= edge_remaining
-                boss.index += 1
-                boss.progress = 0.0
 
             ex, ey = boss.position
             self._boss_fire_cd -= dt
             if self._boss_fire_cd <= 0.0:
-                self._boss_fire_cd = 1.05 if boss.enraged else 1.55
+                self._boss_fire_cd = 1.45 if boss.enraged else 1.9
                 dx, dy = self.kael_x - ex, self.kael_y - ey
                 dist = hypot(dx, dy)
                 if dist > 1e-4:
                     ux, uy = dx / dist, dy / dist
-                    orb_speed = 6.6 if boss.enraged else 5.6
-                    spreads = (-0.18, 0.18) if boss.enraged else (0.0,)
+                    orb_speed = 5.0 if boss.enraged else 4.2
+                    spreads = (-0.16, 0.16) if boss.enraged else (0.0,)
                     for ang in spreads:
                         ca, sa = cos(ang), sin(ang)
                         self._boss_orbs.append({
@@ -536,7 +552,7 @@ class GameSession:
                         })
 
             if hypot(ex - self.kael_x, ey - self.kael_y) <= 0.78 and self.kael_invuln_ticks == 0:
-                self._damage_kael(25.0)
+                self._damage_kael(15.0)
                 if self.phase == Phase.DEFEAT:
                     return
 
@@ -552,7 +568,7 @@ class GameSession:
             if self.graph.is_blocked(tx, ty):
                 continue
             if hypot(ox - self.kael_x, oy - self.kael_y) <= 0.48 and self.kael_invuln_ticks == 0:
-                self._damage_kael(20.0)
+                self._damage_kael(12.0)
                 if self.phase == Phase.DEFEAT:
                     return
                 continue
@@ -591,12 +607,16 @@ class GameSession:
                    index: int = 0, progress: float = 0.0) -> Enemy:
         base = self._blueprint(kind)
         factor = BALANCE["hp_multiplier"][self.level_id - 1]
+        reward = base.essence_reward
         if role == "boss":
             factor *= BALANCE["boss_hp_factor"]
+            reward = 120
         elif role == "mini":
             factor *= BALANCE["mini_hp_factor"]
+            reward = round(base.essence_reward * BALANCE["mini_hp_factor"])
         stats = replace(base, hp=round(base.hp * factor),
-                        speed=base.speed * BALANCE["speed_multiplier"][self.level_id - 1])
+                        speed=base.speed * BALANCE["speed_multiplier"][self.level_id - 1],
+                        essence_reward=reward)
         self._enemy_id += 1
         enemy = Enemy(self._enemy_id, kind, stats, float(stats.hp), route, index, progress, role=role)
         self.enemies[enemy.id] = enemy

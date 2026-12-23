@@ -348,6 +348,12 @@ kbd { color: var(--gold); padding-right: 4px; }
     background: linear-gradient(180deg, #f6e6c1 0%, #e1c18c 100%);
     border-color: #4f3317;
 }
+.campaign-body button.round-locked {
+    opacity: 0.52;
+    cursor: not-allowed;
+    filter: grayscale(0.45);
+    box-shadow: none;
+}
 .campaign-body .essence-pill {
     justify-self: center;
     padding: 5px 18px;
@@ -371,7 +377,36 @@ kbd { color: var(--gold); padding-right: 4px; }
 .campaign-body .parchment-close:hover:not(:disabled) {
     background: linear-gradient(180deg, #7f4725 0%, #572b12 100%);
 }
-.result-stars { color: #b56f12; font-size: 26px; text-shadow: 0 1px 2px rgba(92, 54, 12, 0.25); }
+.result-stars { color: #b56f12; font-size: 26px; text-shadow: 0 1px 2px rgba(92, 54, 12, 0.25); text-align: center; }
+.result-subtitle { text-align: center; font-style: italic; opacity: 0.9; }
+.result-badge {
+    justify-self: center;
+    padding: 5px 16px;
+    border-radius: 999px;
+    border: 1.5px solid #754e24;
+    background: linear-gradient(180deg, #f4e2ba 0%, #dab77b 100%);
+    font-weight: 700;
+}
+.result-badge.victory {
+    border-color: #36633b;
+    background: linear-gradient(180deg, #dcefd3 0%, #b3d8a3 100%);
+    color: #1c3a20;
+}
+.result-badge.danger {
+    border-color: #7d2822;
+    background: linear-gradient(180deg, #f7d8d2 0%, #e4a99e 100%);
+    color: #4f1410;
+}
+.result-summary {
+    display: grid;
+    gap: 4px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(117, 78, 36, 0.1);
+    border: 1px solid rgba(117, 78, 36, 0.28);
+    text-align: center;
+}
+.result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 .skill-branches, .skill-branches ul { list-style: none; display: flex; justify-content: center; padding: 0; margin: 0; }
 .skill-branches ul { position: relative; margin-top: 24px; gap: 16px; }

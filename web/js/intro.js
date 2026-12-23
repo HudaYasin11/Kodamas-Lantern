@@ -1,4 +1,4 @@
-import {halo} from "./assets.js?v=3d7";
+import {halo} from "./assets.js?v=3d22";
 
 const W = 1600;
 const H = 900;

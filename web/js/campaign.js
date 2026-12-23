@@ -1,12 +1,8 @@
 /* The dialog owns presentation. Engine snapshots own prices, skill state and scores. */
 const progressKey="kodama.campaign.highestRound.v1";
 const names=["Twilight Clearing","The Mossy Marsh","Heart-Tree Siege"];
-function readProgress(){
-    try{
-        const n=Number(localStorage.getItem(progressKey));
-        return Number.isInteger(n)&&n>=1&&n<=names.length?n:1;
-    }catch{return 1;}
-}
+// Always begin locked to Round 1 on a fresh launch; clear any stale saved unlocks.
+try{localStorage.removeItem(progressKey);}catch{/* Ignore storage restrictions. */}
 function element(tag,text,cls){
     const el=document.createElement(tag);
     if(text!==undefined)el.textContent=text;
@@ -17,7 +13,7 @@ function element(tag,text,cls){
 export function createCampaign(actions){
     const modal=document.querySelector("#campaign-screen"),body=modal.querySelector(".campaign-body");
     const heading=modal.querySelector("h2");
-    let unlocked=readProgress(),screen="";
+    let unlocked=1,screen="";
     function close(){if(modal.open)modal.close();screen="";}
     function open(which,title){
         screen=which;heading.textContent=title;body.replaceChildren();
@@ -30,8 +26,12 @@ export function createCampaign(actions){
         open("rounds","Round select");
         for(const [index,name] of names.entries()){
             const id=index+1;
-            button(body,`Round ${id} · ${name}`+(id>unlocked?` · Win Round ${index} to unlock`:""),
-                ()=>{close();actions.start(id);},id>unlocked);
+            const locked=id>unlocked;
+            const label=locked
+                ? `🔒 Round ${id} · ${name} · Win Round ${index} to unlock`
+                : `Round ${id} · ${name}`;
+            const b=button(body,label,()=>{close();actions.start(id);},locked);
+            if(locked)b.className="round-locked";
         }
         button(body,"Back",close);
     }
@@ -72,22 +72,76 @@ export function createCampaign(actions){
         button(body,"Resume",actions.pause);
         button(body,"Main menu",()=>{close();actions.menu();});
     }
-    function result(state){
+    function formatTime(totalSeconds){
+        const mins=Math.floor(totalSeconds/60),secs=String(totalSeconds%60).padStart(2,"0");
+        return `${mins}:${secs}`;
+    }
+    function result(state,run){
         const won=state.phase==="VICTORY",id=state.level.id,stats=state.result;
+        const maxLives=state.max_lives||10;
+        const finalVictory=won&&id===names.length;
+        const nextRound=won&&id<names.length?id+1:null;
         if(won){
             unlocked=Math.max(unlocked,Math.min(names.length,id+1));
-            try{localStorage.setItem(progressKey,String(unlocked));}catch{/* Session progress still works. */}
         }
-        open("result",won?"Shrine defended":"Shrine overrun");
-        body.append(element("p",state.level.name),element("p","★".repeat(stats.stars)+"☆".repeat(3-stats.stars),"result-stars"));
-        const mins=Math.floor(stats.seconds/60),secs=String(stats.seconds%60).padStart(2,"0");
-        body.append(element("p",`Score ${state.score} · Combat time ${mins}:${secs} · Lanterns used ${stats.lanterns}`));
+        const totalScore=run?run.totalScore:state.score;
+        const totalSeconds=run?run.totalSeconds:stats.seconds;
+        const totalKills=run?run.totalKills:(state.kills||0);
+        const roundsCleared=run?run.roundsCleared:(won?1:0);
+        const stars=finalVictory
+            ? 1+(state.lives/maxLives>=0.4?1:0)+(state.lives/maxLives>=0.8?1:0)
+            : stats.stars;
+        const title=finalVictory
+            ? "Campaign Victory!"
+            : won
+                ? `Round ${id} Clear!`
+                : "Game Over";
+        open("result",title);
+
+        const subtitle=finalVictory
+            ? "The Heart-Tree Shrine Is Saved!"
+            : won
+                ? `${state.level.name} defended — prepare for the next wave.`
+                : `The Shrine has fallen at Round ${id} of ${names.length} (Wave ${state.wave.current} / ${state.wave.total}).`;
+        body.append(element("p",subtitle,"result-subtitle"));
+        body.append(element("p","★".repeat(stars)+"☆".repeat(3-stars),"result-stars"));
+
+        const badgeText=finalVictory
+            ? `Shrine Lives Remaining · ${state.lives} / ${maxLives}`
+            : won
+                ? `Shrine Lives Carried to Round ${nextRound} · ${state.lives} / ${maxLives}`
+                : `Shrine Lives Remaining · 0 / ${maxLives}`;
+        const badgeCls=finalVictory
+            ? "result-badge victory"
+            : won
+                ? "result-badge"
+                : "result-badge danger";
+        body.append(element("p",badgeText,badgeCls));
+
+        const summary=element("div",undefined,"result-summary");
+        summary.append(
+            element("p",`Rounds cleared: ${roundsCleared} / ${names.length}`),
+            element("p",`Round score: ${state.score} · Total score: ${totalScore}`),
+            element("p",`Combat time: ${formatTime(totalSeconds)} · Enemies defeated: ${totalKills}`),
+            element("p",`Lanterns on field: ${stats.lanterns}`),
+        );
+        body.append(summary);
+
         body.append(element("h3","Top five this session"));
         const list=element("ol");for(const [name,score] of stats.top_five)list.append(element("li",name+" · "+score));
         body.append(list);
-        if(won&&id<names.length)button(body,"Continue to "+names[id],()=>{close();actions.start(id+1);});
-        button(body,"Retry round",()=>{close();actions.start(id);});
-        button(body,"Main menu",()=>{close();actions.menu();});
+
+        const actionsBox=element("div",undefined,"result-actions");
+        if(nextRound){
+            const nextLabel=nextRound===names.length
+                ? `Continue to Final Round · ${names[nextRound-1]}`
+                : `Continue to Round ${nextRound} · ${names[nextRound-1]}`;
+            button(actionsBox,nextLabel,()=>{close();actions.continueRound(nextRound,state.lives);}).className="parchment-close";
+        }else{
+            button(actionsBox,"Play Again (Round 1)",()=>{close();actions.restartCampaign();}).className="parchment-close";
+        }
+        button(actionsBox,"Main menu",()=>{close();actions.menu();});
+        body.append(actionsBox);
     }
     modal.oncancel=e=>{
         e.preventDefault();
