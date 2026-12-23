@@ -23,7 +23,7 @@ def main() -> None:
     except OSError:
         server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     with server:
-        url = f"http://127.0.0.1:{server.server_port}/web/?v=3d22"
+        url = f"http://127.0.0.1:{server.server_port}/web/?v=3d23"
         print(f"Open {url}  (Ctrl+C to stop)", flush=True)
         webbrowser.open(url)
         try:

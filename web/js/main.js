@@ -1,6 +1,6 @@
 import {installSettings} from "./settings.js";
 import {createInspector} from "./xray.js?v=3d22";
-import {createCampaign} from "./campaign.js?v=3d22";
+import {createCampaign} from "./campaign.js?v=3d23";
 import {MAZE, sealed, roundCamera, roundCard} from "./maze.js?v=3d22";
 import {createIntro, TIMING} from "./intro.js?v=3d22";
 import { AudioManager, installAudioControls } from "./audio.js";
@@ -252,7 +252,7 @@ const campaign=createCampaign({
     snapshot:()=>current,
     start:levelId=>startRound(levelId, { resetRun: true }),
     continueRound:(levelId, lives)=>startRound(levelId, { carryLives: lives }),
-    restartCampaign:()=>startRound(1, { resetRun: true }),
+    restartCampaign:()=>{campaign.resetProgress();startRound(1, { resetRun: true });},
     pause,
     menu:()=>byId("back").click(),
     buy:id=>queue(async()=>{await bridge.buySkill(id);await refresh();}),

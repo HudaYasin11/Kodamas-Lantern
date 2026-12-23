@@ -14,6 +14,17 @@ export function createCampaign(actions){
     const modal=document.querySelector("#campaign-screen"),body=modal.querySelector(".campaign-body");
     const heading=modal.querySelector("h2");
     let unlocked=1,screen="";
+    const cleared=new Set();
+    const isUnlocked=id=>id===1||(Number.isInteger(id)&&id>1&&id<=names.length&&cleared.has(id-1)&&id<=unlocked);
+    function clearSavedProgress(){
+        try{localStorage.removeItem(progressKey);}catch{/* Ignore storage restrictions. */}
+    }
+    clearSavedProgress();
+    function resetProgress(){
+        unlocked=1;
+        cleared.clear();
+        clearSavedProgress();
+    }
     function close(){if(modal.open)modal.close();screen="";}
     function open(which,title){
         screen=which;heading.textContent=title;body.replaceChildren();
@@ -26,11 +37,12 @@ export function createCampaign(actions){
         open("rounds","Round select");
         for(const [index,name] of names.entries()){
             const id=index+1;
-            const locked=id>unlocked;
+            const locked=!isUnlocked(id);
             const label=locked
                 ? `🔒 Round ${id} · ${name} · Win Round ${index} to unlock`
                 : `Round ${id} · ${name}`;
-            const b=button(body,label,()=>{close();actions.start(id);},locked);
+            const b=button(body,label,()=>{if(!isUnlocked(id))return;close();actions.start(id);},locked);
+            b.setAttribute("aria-disabled",String(locked));
             if(locked)b.className="round-locked";
         }
         button(body,"Back",close);
@@ -82,6 +94,7 @@ export function createCampaign(actions){
         const finalVictory=won&&id===names.length;
         const nextRound=won&&id<names.length?id+1:null;
         if(won){
+            cleared.add(id);
             unlocked=Math.max(unlocked,Math.min(names.length,id+1));
         }
         const totalScore=run?run.totalScore:state.score;
@@ -148,7 +161,7 @@ export function createCampaign(actions){
         if(screen==="pause")actions.pause();
         else if(screen!=="result")close();
     };
-    return {rounds,skills,pause,result,close,canStart:id=>id>=1&&id<=unlocked,
+    return {rounds,skills,pause,result,close,resetProgress,canStart:isUnlocked,
         get screen(){return screen;},get open(){return modal.open;}};
 }
 
