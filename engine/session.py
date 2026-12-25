@@ -348,13 +348,16 @@ class GameSession:
         while not self.wave_queue.is_empty():
             self.wave_queue.dequeue()
 
-        # Keep Round 3's authored mossy stone blocks visible as tactical arena cover.
+        # Convert Round 3 into an open Boss Arena with 6 tactical cover pillars.
         for y, row in enumerate(self.level.terrain):
             for x, symbol in enumerate(row):
                 self.graph.set_tile(x, y, TILE_SWAMP if symbol == "~" else TILE_GRASS)
-        self.arena_walls = list(self.level.walls)
-        for col, row, _ in self.arena_walls:
-            self.graph.set_tile(col, row, TILE_BLOCKED)
+        pillar_coords = ((4, 3), (4, 6), (7, 2), (8, 7), (11, 3), (11, 6))
+        self.arena_walls = []
+        for idx, (px, py) in enumerate(pillar_coords):
+            sprite_name = f"level3_wall_{'lantern' if idx % 3 == 0 else 'a' if idx % 2 else 'b'}"
+            self.graph.set_tile(px, py, TILE_BLOCKED)
+            self.arena_walls.append((px, py, sprite_name))
         self.buildable = frozenset()
         self.search_revision += 1
 

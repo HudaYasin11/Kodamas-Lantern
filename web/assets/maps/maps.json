@@ -198,16 +198,16 @@
  },
  "round2": {
   "grid": [
-   ".......#.......G",
-   ".......#........",
-   "...#......##....",
-   "...#............",
-   "......~~~..##...",
-   "..##..~~~.......",
-   "......~~~..##...",
-   "................",
-   "....#.....##....",
-   "S...#..........."
+   "...#.......#...G",
+   ".#.#.#####.#.##.",
+   ".#...#...#.#..#.",
+   ".#####.#.#.####.",
+   "......~~.#......",
+   ".####.~~.#.####.",
+   ".#....~~.#....#.",
+   ".#.######.####..",
+   ".#.#....~~~.....",
+   "S..#.######....."
   ],
   "start": [
    0,
@@ -217,7 +217,7 @@
    15,
    0
   ],
-  "a_star_cost": 24,
+  "a_star_cost": 36,
   "a_star_path": [
    [
     0,
@@ -244,48 +244,64 @@
     4
    ],
    [
-    1,
-    4
-   ],
-   [
-    2,
-    4
-   ],
-   [
-    3,
-    4
-   ],
-   [
-    4,
-    4
-   ],
-   [
-    4,
+    0,
     3
    ],
    [
+    0,
+    2
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
     4,
     2
    ],
    [
+    4,
+    1
+   ],
+   [
+    4,
+    0
+   ],
+   [
     5,
-    2
+    0
    ],
    [
     6,
-    2
+    0
    ],
    [
     7,
-    2
-   ],
-   [
-    8,
-    2
-   ],
-   [
-    8,
-    1
+    0
    ],
    [
     8,
@@ -300,20 +316,52 @@
     0
    ],
    [
+    10,
+    1
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    10,
+    4
+   ],
+   [
     11,
-    0
+    4
    ],
    [
     12,
-    0
+    4
    ],
    [
     13,
-    0
+    4
    ],
    [
     14,
-    0
+    4
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    15,
+    1
    ],
    [
     15,
@@ -322,43 +370,53 @@
   ],
   "walls": [
    {
-    "col": 7,
-    "row": 0,
+    "col": 1,
+    "row": 1,
     "sprite": "level2_wall_lantern.png"
    },
    {
-    "col": 7,
-    "row": 1,
+    "col": 1,
+    "row": 2,
     "sprite": "level2_wall_b.png"
    },
    {
     "col": 3,
-    "row": 2,
+    "row": 0,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 1,
+    "row": 3,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 1,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 2,
+    "row": 3,
     "sprite": "level2_wall_c.png"
    },
    {
-    "col": 10,
-    "row": 2,
-    "sprite": "level2_wall_lantern.png"
-   },
-   {
-    "col": 11,
-    "row": 2,
+    "col": 1,
+    "row": 5,
     "sprite": "level2_wall_b.png"
    },
    {
     "col": 3,
     "row": 3,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 1,
     "sprite": "level2_wall_c.png"
    },
    {
-    "col": 11,
-    "row": 4,
-    "sprite": "level2_wall_lantern.png"
-   },
-   {
-    "col": 12,
-    "row": 4,
+    "col": 1,
+    "row": 6,
     "sprite": "level2_wall_b.png"
    },
    {
@@ -367,54 +425,269 @@
     "sprite": "level2_wall_c.png"
    },
    {
-    "col": 3,
-    "row": 5,
+    "col": 4,
+    "row": 3,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 5,
+    "row": 2,
     "sprite": "level2_wall_lantern.png"
    },
    {
+    "col": 6,
+    "row": 1,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 1,
+    "row": 7,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 5,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 3,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 1,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 8,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 4,
+    "row": 5,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 8,
+    "row": 1,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 3,
+    "row": 7,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 7,
+    "row": 3,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 9,
+    "row": 1,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 3,
+    "row": 8,
+    "sprite": "level2_wall_lantern.png"
+   },
+   {
+    "col": 4,
+    "row": 7,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 9,
+    "row": 2,
+    "sprite": "level2_wall_a.png"
+   },
+   {
     "col": 11,
+    "row": 0,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 3,
+    "row": 9,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 7,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 3,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 1,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 6,
+    "row": 7,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 9,
+    "row": 4,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 2,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 5,
+    "row": 9,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 7,
+    "sprite": "level2_wall_lantern.png"
+   },
+   {
+    "col": 9,
+    "row": 5,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 3,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 1,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 6,
+    "row": 9,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 8,
+    "row": 7,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 9,
     "row": 6,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 12,
+    "row": 3,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 14,
+    "row": 1,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 9,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 11,
+    "row": 5,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 3,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 2,
+    "sprite": "level2_wall_lantern.png"
+   },
+   {
+    "col": 8,
+    "row": 9,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 10,
+    "row": 7,
     "sprite": "level2_wall_b.png"
    },
    {
     "col": 12,
-    "row": 6,
+    "row": 5,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 14,
+    "row": 3,
     "sprite": "level2_wall_c.png"
    },
    {
-    "col": 4,
-    "row": 8,
-    "sprite": "level2_wall_lantern.png"
-   },
-   {
-    "col": 10,
-    "row": 8,
-    "sprite": "level2_wall_b.png"
+    "col": 9,
+    "row": 9,
+    "sprite": "level2_wall_a.png"
    },
    {
     "col": 11,
-    "row": 8,
+    "row": 7,
     "sprite": "level2_wall_c.png"
    },
    {
-    "col": 4,
+    "col": 13,
+    "row": 5,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 10,
     "row": 9,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 12,
+    "row": 7,
+    "sprite": "level2_wall_a.png"
+   },
+   {
+    "col": 14,
+    "row": 5,
+    "sprite": "level2_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 7,
+    "sprite": "level2_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 6,
     "sprite": "level2_wall_lantern.png"
    }
   ]
  },
  "round3": {
   "grid": [
-   ".....#.........G",
-   ".....#...##.....",
-   "..#.............",
-   "..#.......##....",
-   "......~~~.......",
-   "...#..~~~..#....",
-   "...#.......#....",
-   "......##...#....",
-   "......~~~.......",
-   "S.....~~~......."
+   ".#.....#......#G",
+   ".#.###.#.####.#.",
+   ".#.#...#.#..#.#.",
+   ".#.#.###.#.##.#.",
+   "...#.#...#.#..#.",
+   ".###.#.###.#.##.",
+   ".#...#.#...#....",
+   ".#.###.#.###.##.",
+   ".#.....#.~~~....",
+   "S.#####..~~~.##."
   ],
   "start": [
    0,
@@ -424,7 +697,7 @@
    15,
    0
   ],
-  "a_star_cost": 24,
+  "a_star_cost": 62,
   "a_star_path": [
    [
     0,
@@ -459,28 +732,36 @@
     4
    ],
    [
-    3,
-    4
-   ],
-   [
-    3,
+    2,
     3
    ],
    [
-    3,
+    2,
     2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
    ],
    [
     4,
-    2
+    0
    ],
    [
     5,
-    2
+    0
    ],
    [
     6,
-    2
+    0
    ],
    [
     6,
@@ -488,11 +769,99 @@
    ],
    [
     6,
-    0
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    6,
+    4
    ],
    [
     7,
-    0
+    4
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    8,
+    1
    ],
    [
     8,
@@ -519,8 +888,64 @@
     0
    ],
    [
+    13,
+    1
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    13,
+    6
+   ],
+   [
     14,
-    0
+    6
+   ],
+   [
+    15,
+    6
+   ],
+   [
+    15,
+    5
+   ],
+   [
+    15,
+    4
+   ],
+   [
+    15,
+    3
+   ],
+   [
+    15,
+    2
+   ],
+   [
+    15,
+    1
    ],
    [
     15,
@@ -529,69 +954,214 @@
   ],
   "walls": [
    {
-    "col": 5,
+    "col": 1,
     "row": 0,
     "sprite": "level3_wall_lantern.png"
    },
    {
+    "col": 1,
+    "row": 1,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 2,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 3,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 1,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 3,
+    "row": 2,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 4,
+    "row": 1,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 5,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 3,
+    "sprite": "level3_wall_a.png"
+   },
+   {
     "col": 5,
     "row": 1,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 1,
+    "row": 6,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 2,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 3,
+    "row": 4,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 7,
+    "row": 0,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 7,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 5,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 3,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 1,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 1,
+    "row": 8,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 5,
+    "row": 4,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 6,
+    "row": 3,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 7,
+    "row": 2,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 3,
+    "row": 7,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 3,
     "sprite": "level3_wall_b.png"
    },
    {
     "col": 9,
     "row": 1,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 2,
+    "row": 9,
     "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 4,
+    "row": 7,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 5,
+    "row": 6,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 2,
+    "sprite": "level3_wall_a.png"
    },
    {
     "col": 10,
     "row": 1,
-    "sprite": "level3_wall_lantern.png"
-   },
-   {
-    "col": 2,
-    "row": 2,
-    "sprite": "level3_wall_b.png"
-   },
-   {
-    "col": 2,
-    "row": 3,
-    "sprite": "level3_wall_c.png"
-   },
-   {
-    "col": 10,
-    "row": 3,
-    "sprite": "level3_wall_lantern.png"
-   },
-   {
-    "col": 11,
-    "row": 3,
     "sprite": "level3_wall_b.png"
    },
    {
     "col": 3,
-    "row": 5,
-    "sprite": "level3_wall_c.png"
+    "row": 9,
+    "sprite": "level3_wall_a.png"
    },
    {
-    "col": 11,
-    "row": 5,
-    "sprite": "level3_wall_lantern.png"
-   },
-   {
-    "col": 3,
-    "row": 6,
-    "sprite": "level3_wall_b.png"
-   },
-   {
-    "col": 11,
-    "row": 6,
-    "sprite": "level3_wall_c.png"
-   },
-   {
-    "col": 6,
+    "col": 5,
     "row": 7,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 7,
+    "row": 5,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 9,
+    "row": 3,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 1,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 4,
+    "row": 9,
     "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 7,
+    "row": 6,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 8,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 4,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 12,
+    "row": 1,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 5,
+    "row": 9,
+    "sprite": "level3_wall_c.png"
    },
    {
     "col": 7,
@@ -599,8 +1169,118 @@
     "sprite": "level3_wall_b.png"
    },
    {
+    "col": 9,
+    "row": 5,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 3,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 12,
+    "row": 2,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 14,
+    "row": 0,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 6,
+    "row": 9,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 7,
+    "row": 8,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 11,
+    "row": 4,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 12,
+    "row": 3,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 14,
+    "row": 1,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 9,
+    "row": 7,
+    "sprite": "level3_wall_a.png"
+   },
+   {
+    "col": 11,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 14,
+    "row": 2,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 10,
+    "row": 7,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 11,
+    "row": 6,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 14,
+    "row": 3,
+    "sprite": "level3_wall_c.png"
+   },
+   {
     "col": 11,
     "row": 7,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 5,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 4,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 14,
+    "row": 5,
+    "sprite": "level3_wall_c.png"
+   },
+   {
+    "col": 13,
+    "row": 7,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 7,
+    "sprite": "level3_wall_lantern.png"
+   },
+   {
+    "col": 13,
+    "row": 9,
+    "sprite": "level3_wall_b.png"
+   },
+   {
+    "col": 14,
+    "row": 9,
     "sprite": "level3_wall_c.png"
    }
   ]
